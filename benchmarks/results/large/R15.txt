@@ -1,0 +1,63 @@
+=== R15 run 1 ===
+Sort  (cost=58822.09..58822.16 rows=30 width=86) (actual time=2233.170..2233.173 rows=30.00 loops=1)
+  Sort Key: (count(o.order_id)) DESC
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=75575 read=258386 written=1
+  ->  GroupAggregate  (cost=0.56..58821.35 rows=30 width=86) (actual time=452.272..2233.129 rows=30.00 loops=1)
+        Group Key: c.coupon_code
+        Buffers: shared hit=75572 read=258386 written=1
+        ->  Merge Left Join  (cost=0.56..32782.44 rows=2603838 width=30) (actual time=0.363..2207.904 rows=355008.00 loops=1)
+              Merge Cond: ((c.coupon_code)::text = (o.coupon_code)::text)
+              Buffers: shared hit=75572 read=258386 written=1
+              ->  Index Scan using coupons_pkey on coupons c  (cost=0.14..12.59 rows=30 width=14) (actual time=0.002..0.022 rows=30.00 loops=1)
+                    Index Searches: 1
+                    Buffers: shared hit=2
+              ->  Index Scan using idx_orders_coupon_delivered on orders o  (cost=0.42..205083.94 rows=2603838 width=25) (actual time=0.357..2175.610 rows=355008.00 loops=1)
+                    Index Searches: 1
+                    Buffers: shared hit=75570 read=258386 written=1
+Planning:
+  Buffers: shared hit=513 read=6 dirtied=1
+Planning Time: 1.070 ms
+Execution Time: 2233.272 ms
+=== R15 run 2 ===
+Sort  (cost=58822.09..58822.16 rows=30 width=86) (actual time=639.704..639.707 rows=30.00 loops=1)
+  Sort Key: (count(o.order_id)) DESC
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=78264 read=255697
+  ->  GroupAggregate  (cost=0.56..58821.35 rows=30 width=86) (actual time=17.426..639.657 rows=30.00 loops=1)
+        Group Key: c.coupon_code
+        Buffers: shared hit=78261 read=255697
+        ->  Merge Left Join  (cost=0.56..32782.44 rows=2603838 width=30) (actual time=0.020..615.056 rows=355008.00 loops=1)
+              Merge Cond: ((c.coupon_code)::text = (o.coupon_code)::text)
+              Buffers: shared hit=78261 read=255697
+              ->  Index Scan using coupons_pkey on coupons c  (cost=0.14..12.59 rows=30 width=14) (actual time=0.001..0.024 rows=30.00 loops=1)
+                    Index Searches: 1
+                    Buffers: shared hit=2
+              ->  Index Scan using idx_orders_coupon_delivered on orders o  (cost=0.42..205083.94 rows=2603838 width=25) (actual time=0.014..583.194 rows=355008.00 loops=1)
+                    Index Searches: 1
+                    Buffers: shared hit=78259 read=255697
+Planning:
+  Buffers: shared hit=459 read=60
+Planning Time: 1.899 ms
+Execution Time: 639.748 ms
+=== R15 run 3 ===
+Sort  (cost=58822.09..58822.16 rows=30 width=86) (actual time=608.044..608.046 rows=30.00 loops=1)
+  Sort Key: (count(o.order_id)) DESC
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=78265 read=255696
+  ->  GroupAggregate  (cost=0.56..58821.35 rows=30 width=86) (actual time=19.205..607.997 rows=30.00 loops=1)
+        Group Key: c.coupon_code
+        Buffers: shared hit=78262 read=255696
+        ->  Merge Left Join  (cost=0.56..32782.44 rows=2603838 width=30) (actual time=0.018..584.865 rows=355008.00 loops=1)
+              Merge Cond: ((c.coupon_code)::text = (o.coupon_code)::text)
+              Buffers: shared hit=78262 read=255696
+              ->  Index Scan using coupons_pkey on coupons c  (cost=0.14..12.59 rows=30 width=14) (actual time=0.001..0.020 rows=30.00 loops=1)
+                    Index Searches: 1
+                    Buffers: shared hit=2
+              ->  Index Scan using idx_orders_coupon_delivered on orders o  (cost=0.42..205083.94 rows=2603838 width=25) (actual time=0.013..555.030 rows=355008.00 loops=1)
+                    Index Searches: 1
+                    Buffers: shared hit=78260 read=255696
+Planning:
+  Buffers: shared hit=459 read=60
+Planning Time: 0.929 ms
+Execution Time: 608.082 ms

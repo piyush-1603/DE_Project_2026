@@ -1,0 +1,57 @@
+=== W02 run 1 ===
+Update on orders  (cost=0.83..8.84 rows=0 width=0) (actual time=0.944..0.945 rows=0.00 loops=1)
+  Buffers: shared hit=64 read=14 dirtied=11
+  InitPlan 1
+    ->  Limit  (cost=0.28..0.40 rows=1 width=16) (actual time=0.010..0.010 rows=1.00 loops=1)
+          Buffers: shared hit=2 read=1
+          ->  Index Scan using idx_orders_unassigned_dispatch on orders orders_1  (cost=0.28..11.39 rows=93 width=16) (actual time=0.009..0.009 rows=1.00 loops=1)
+                Filter: ((status)::text = 'ACCEPTED'::text)
+                Index Searches: 1
+                Buffers: shared hit=2 read=1
+  ->  Index Scan using orders_pkey on orders  (cost=0.43..8.45 rows=1 width=88) (actual time=0.293..0.294 rows=1.00 loops=1)
+        Index Cond: (order_id = (InitPlan 1).col1)
+        Index Searches: 1
+        Buffers: shared hit=5 read=2
+Planning:
+  Buffers: shared hit=406
+Planning Time: 0.608 ms
+Trigger for constraint orders_partner_id_fkey: time=0.314 calls=1
+Execution Time: 1.741 ms
+=== W02 run 2 ===
+Update on orders  (cost=0.83..8.84 rows=0 width=0) (actual time=0.175..0.176 rows=0.00 loops=1)
+  Buffers: shared hit=79
+  InitPlan 1
+    ->  Limit  (cost=0.28..0.40 rows=1 width=16) (actual time=0.019..0.019 rows=1.00 loops=1)
+          Buffers: shared hit=3
+          ->  Index Scan using idx_orders_unassigned_dispatch on orders orders_1  (cost=0.28..11.39 rows=93 width=16) (actual time=0.019..0.019 rows=1.00 loops=1)
+                Filter: ((status)::text = 'ACCEPTED'::text)
+                Index Searches: 1
+                Buffers: shared hit=3
+  ->  Index Scan using orders_pkey on orders  (cost=0.43..8.45 rows=1 width=88) (actual time=0.029..0.029 rows=1.00 loops=1)
+        Index Cond: (order_id = (InitPlan 1).col1)
+        Index Searches: 1
+        Buffers: shared hit=8
+Planning:
+  Buffers: shared hit=406
+Planning Time: 0.692 ms
+Trigger for constraint orders_partner_id_fkey: time=0.204 calls=1
+Execution Time: 0.428 ms
+=== W02 run 3 ===
+Update on orders  (cost=0.83..8.84 rows=0 width=0) (actual time=0.442..0.442 rows=0.00 loops=1)
+  Buffers: shared hit=83 read=1 dirtied=1
+  InitPlan 1
+    ->  Limit  (cost=0.28..0.40 rows=1 width=16) (actual time=0.017..0.017 rows=1.00 loops=1)
+          Buffers: shared hit=3
+          ->  Index Scan using idx_orders_unassigned_dispatch on orders orders_1  (cost=0.28..11.39 rows=93 width=16) (actual time=0.016..0.016 rows=1.00 loops=1)
+                Filter: ((status)::text = 'ACCEPTED'::text)
+                Index Searches: 1
+                Buffers: shared hit=3
+  ->  Index Scan using orders_pkey on orders  (cost=0.43..8.45 rows=1 width=88) (actual time=0.027..0.027 rows=1.00 loops=1)
+        Index Cond: (order_id = (InitPlan 1).col1)
+        Index Searches: 1
+        Buffers: shared hit=8
+Planning:
+  Buffers: shared hit=406
+Planning Time: 0.683 ms
+Trigger for constraint orders_partner_id_fkey: time=0.222 calls=1
+Execution Time: 0.718 ms

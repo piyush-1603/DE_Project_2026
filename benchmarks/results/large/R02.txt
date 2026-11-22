@@ -1,0 +1,93 @@
+=== R02 run 1 ===
+Limit  (cost=10490.84..10490.97 rows=50 width=38) (actual time=204.882..204.886 rows=50.00 loops=1)
+  Buffers: shared hit=30469 read=10052 written=536
+  ->  Sort  (cost=10490.84..10515.21 rows=9749 width=38) (actual time=204.881..204.883 rows=50.00 loops=1)
+        Sort Key: m.price
+        Sort Method: top-N heapsort  Memory: 31kB
+        Buffers: shared hit=30469 read=10052 written=536
+        ->  Nested Loop  (cost=2.80..10166.99 rows=9749 width=38) (actual time=0.130..203.008 rows=15994.00 loops=1)
+              Buffers: shared hit=30466 read=10052 written=536
+              ->  Hash Join  (cost=2.38..1647.19 rows=5000 width=20) (actual time=0.017..6.635 rows=8000.00 loops=1)
+                    Hash Cond: (r.locality_id = l.locality_id)
+                    Buffers: shared hit=720 read=289 written=23
+                    ->  Seq Scan on restaurants r  (cost=0.00..1508.00 rows=50000 width=24) (actual time=0.004..3.428 rows=50000.00 loops=1)
+                          Buffers: shared hit=719 read=289 written=23
+                    ->  Hash  (cost=2.25..2.25 rows=10 width=4) (actual time=0.008..0.008 rows=10.00 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on localities l  (cost=0.00..2.25 rows=10 width=4) (actual time=0.002..0.004 rows=10.00 loops=1)
+                                Filter: (city_id = 1)
+                                Rows Removed by Filter: 90
+                                Buffers: shared hit=1
+              ->  Index Scan using idx_menu_items_rest_category on menu_items m  (cost=0.42..1.68 rows=2 width=26) (actual time=0.021..0.024 rows=2.00 loops=8000)
+                    Index Cond: (restaurant_id = r.restaurant_id)
+                    Filter: (is_available AND ((item_name)::text ~~* '%paneer%'::text))
+                    Rows Removed by Filter: 18
+                    Index Searches: 8000
+                    Buffers: shared hit=29746 read=9763 written=513
+Planning:
+  Buffers: shared hit=426 read=15
+Planning Time: 2.894 ms
+Execution Time: 204.917 ms
+=== R02 run 2 ===
+Limit  (cost=10490.84..10490.97 rows=50 width=38) (actual time=80.908..80.913 rows=50.00 loops=1)
+  Buffers: shared hit=36250 read=4271 written=16
+  ->  Sort  (cost=10490.84..10515.21 rows=9749 width=38) (actual time=80.908..80.910 rows=50.00 loops=1)
+        Sort Key: m.price
+        Sort Method: top-N heapsort  Memory: 31kB
+        Buffers: shared hit=36250 read=4271 written=16
+        ->  Nested Loop  (cost=2.80..10166.99 rows=9749 width=38) (actual time=0.041..79.388 rows=15994.00 loops=1)
+              Buffers: shared hit=36247 read=4271 written=16
+              ->  Hash Join  (cost=2.38..1647.19 rows=5000 width=20) (actual time=0.025..5.648 rows=8000.00 loops=1)
+                    Hash Cond: (r.locality_id = l.locality_id)
+                    Buffers: shared hit=601 read=408 written=2
+                    ->  Seq Scan on restaurants r  (cost=0.00..1508.00 rows=50000 width=24) (actual time=0.009..2.791 rows=50000.00 loops=1)
+                          Buffers: shared hit=600 read=408 written=2
+                    ->  Hash  (cost=2.25..2.25 rows=10 width=4) (actual time=0.010..0.011 rows=10.00 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on localities l  (cost=0.00..2.25 rows=10 width=4) (actual time=0.003..0.006 rows=10.00 loops=1)
+                                Filter: (city_id = 1)
+                                Rows Removed by Filter: 90
+                                Buffers: shared hit=1
+              ->  Index Scan using idx_menu_items_rest_category on menu_items m  (cost=0.42..1.68 rows=2 width=26) (actual time=0.006..0.009 rows=2.00 loops=8000)
+                    Index Cond: (restaurant_id = r.restaurant_id)
+                    Filter: (is_available AND ((item_name)::text ~~* '%paneer%'::text))
+                    Rows Removed by Filter: 18
+                    Index Searches: 8000
+                    Buffers: shared hit=35646 read=3863 written=14
+Planning:
+  Buffers: shared hit=431 read=10
+Planning Time: 1.454 ms
+Execution Time: 80.944 ms
+=== R02 run 3 ===
+Limit  (cost=10490.84..10490.97 rows=50 width=38) (actual time=66.739..66.742 rows=50.00 loops=1)
+  Buffers: shared hit=40521
+  ->  Sort  (cost=10490.84..10515.21 rows=9749 width=38) (actual time=66.738..66.739 rows=50.00 loops=1)
+        Sort Key: m.price
+        Sort Method: top-N heapsort  Memory: 31kB
+        Buffers: shared hit=40521
+        ->  Nested Loop  (cost=2.80..10166.99 rows=9749 width=38) (actual time=0.023..65.451 rows=15994.00 loops=1)
+              Buffers: shared hit=40518
+              ->  Hash Join  (cost=2.38..1647.19 rows=5000 width=20) (actual time=0.014..4.228 rows=8000.00 loops=1)
+                    Hash Cond: (r.locality_id = l.locality_id)
+                    Buffers: shared hit=1009
+                    ->  Seq Scan on restaurants r  (cost=0.00..1508.00 rows=50000 width=24) (actual time=0.003..1.795 rows=50000.00 loops=1)
+                          Buffers: shared hit=1008
+                    ->  Hash  (cost=2.25..2.25 rows=10 width=4) (actual time=0.007..0.007 rows=10.00 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on localities l  (cost=0.00..2.25 rows=10 width=4) (actual time=0.002..0.004 rows=10.00 loops=1)
+                                Filter: (city_id = 1)
+                                Rows Removed by Filter: 90
+                                Buffers: shared hit=1
+              ->  Index Scan using idx_menu_items_rest_category on menu_items m  (cost=0.42..1.68 rows=2 width=26) (actual time=0.005..0.008 rows=2.00 loops=8000)
+                    Index Cond: (restaurant_id = r.restaurant_id)
+                    Filter: (is_available AND ((item_name)::text ~~* '%paneer%'::text))
+                    Rows Removed by Filter: 18
+                    Index Searches: 8000
+                    Buffers: shared hit=39509
+Planning:
+  Buffers: shared hit=441
+Planning Time: 1.049 ms
+Execution Time: 66.770 ms

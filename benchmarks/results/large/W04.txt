@@ -1,0 +1,69 @@
+=== W04 run 1 ===
+Update on restaurants r  (cost=22970.40..24838.73 rows=0 width=0) (actual time=606.047..606.048 rows=0.00 loops=1)
+  Buffers: shared hit=571746 read=7884 dirtied=2869 written=1543
+  ->  Hash Join  (cost=22970.40..24838.73 rows=45815 width=90) (actual time=153.236..174.404 rows=47981.00 loops=1)
+        Hash Cond: (r.restaurant_id = s.restaurant_id)
+        Buffers: shared hit=1008 read=7568
+        ->  Seq Scan on restaurants r  (cost=0.00..1508.00 rows=50000 width=10) (actual time=0.004..3.934 rows=50000.00 loops=1)
+              Buffers: shared hit=1008
+        ->  Hash  (cost=22397.71..22397.71 rows=45815 width=112) (actual time=153.190..153.191 rows=47981.00 loops=1)
+              Buckets: 65536  Batches: 1  Memory Usage: 5198kB
+              Buffers: shared read=7568
+              ->  Subquery Scan on s  (cost=21252.33..22397.71 rows=45815 width=112) (actual time=137.973..149.681 rows=47981.00 loops=1)
+                    Buffers: shared read=7568
+                    ->  HashAggregate  (cost=21252.33..21939.56 rows=45815 width=44) (actual time=137.946..146.558 rows=47981.00 loops=1)
+                          Group Key: reviews.restaurant_id
+                          Batches: 1  Memory Usage: 7441kB
+                          Buffers: shared read=7568
+                          ->  Seq Scan on reviews  (cost=0.00..15387.62 rows=781962 width=6) (actual time=0.029..20.433 rows=781962.00 loops=1)
+                                Buffers: shared read=7568
+Planning:
+  Buffers: shared hit=198 read=5
+Planning Time: 0.414 ms
+Execution Time: 606.171 ms
+=== W04 run 2 ===
+Update on restaurants r  (cost=22970.40..26214.53 rows=0 width=0) (actual time=503.815..503.816 rows=0.00 loops=1)
+  Buffers: shared hit=596959 read=7495 dirtied=1441 written=1421
+  ->  Hash Join  (cost=22970.40..26214.53 rows=45815 width=90) (actual time=111.970..132.387 rows=47981.00 loops=1)
+        Hash Cond: (r.restaurant_id = s.restaurant_id)
+        Buffers: shared hit=1948 read=7474
+        ->  Seq Scan on restaurants r  (cost=0.00..2773.64 rows=91964 width=10) (actual time=0.007..5.010 rows=50000.00 loops=1)
+              Buffers: shared hit=1854
+        ->  Hash  (cost=22397.71..22397.71 rows=45815 width=112) (actual time=111.918..111.919 rows=47981.00 loops=1)
+              Buckets: 65536  Batches: 1  Memory Usage: 5198kB
+              Buffers: shared hit=94 read=7474
+              ->  Subquery Scan on s  (cost=21252.33..22397.71 rows=45815 width=112) (actual time=98.027..108.503 rows=47981.00 loops=1)
+                    Buffers: shared hit=94 read=7474
+                    ->  HashAggregate  (cost=21252.33..21939.56 rows=45815 width=44) (actual time=98.016..105.537 rows=47981.00 loops=1)
+                          Group Key: reviews.restaurant_id
+                          Batches: 1  Memory Usage: 7441kB
+                          Buffers: shared hit=94 read=7474
+                          ->  Seq Scan on reviews  (cost=0.00..15387.62 rows=781962 width=6) (actual time=0.041..18.639 rows=781962.00 loops=1)
+                                Buffers: shared hit=94 read=7474
+Planning:
+  Buffers: shared hit=203
+Planning Time: 0.362 ms
+Execution Time: 503.933 ms
+=== W04 run 3 ===
+Update on restaurants r  (cost=22970.40..27687.91 rows=0 width=0) (actual time=623.960..623.963 rows=0.00 loops=1)
+  Buffers: shared hit=599362 read=7380 dirtied=1144 written=1144
+  ->  Hash Join  (cost=22970.40..27687.91 rows=45815 width=90) (actual time=111.632..143.065 rows=47981.00 loops=1)
+        Hash Cond: (r.restaurant_id = s.restaurant_id)
+        Buffers: shared hit=2948 read=7380
+        ->  Seq Scan on restaurants r  (cost=0.00..4129.05 rows=136905 width=10) (actual time=0.006..13.118 rows=50000.00 loops=1)
+              Buffers: shared hit=2760
+        ->  Hash  (cost=22397.71..22397.71 rows=45815 width=112) (actual time=111.596..111.598 rows=47981.00 loops=1)
+              Buckets: 65536  Batches: 1  Memory Usage: 5198kB
+              Buffers: shared hit=188 read=7380
+              ->  Subquery Scan on s  (cost=21252.33..22397.71 rows=45815 width=112) (actual time=97.116..108.091 rows=47981.00 loops=1)
+                    Buffers: shared hit=188 read=7380
+                    ->  HashAggregate  (cost=21252.33..21939.56 rows=45815 width=44) (actual time=97.105..104.984 rows=47981.00 loops=1)
+                          Group Key: reviews.restaurant_id
+                          Batches: 1  Memory Usage: 7441kB
+                          Buffers: shared hit=188 read=7380
+                          ->  Seq Scan on reviews  (cost=0.00..15387.62 rows=781962 width=6) (actual time=0.032..18.845 rows=781962.00 loops=1)
+                                Buffers: shared hit=188 read=7380
+Planning:
+  Buffers: shared hit=203
+Planning Time: 0.348 ms
+Execution Time: 624.132 ms

@@ -1,0 +1,30 @@
+=== W01 run 1 ===
+Insert on orders  (cost=0.00..0.01 rows=0 width=0) (actual time=2.453..2.454 rows=0.00 loops=1)
+  Buffers: shared hit=297 read=20 dirtied=10
+  ->  Result  (cost=0.00..0.01 rows=1 width=324) (actual time=0.002..0.003 rows=1.00 loops=1)
+Planning Time: 0.060 ms
+Trigger for constraint orders_customer_id_fkey: time=0.710 calls=1
+Trigger for constraint orders_restaurant_id_fkey: time=0.183 calls=1
+Trigger for constraint orders_partner_id_fkey: time=0.012 calls=1
+Trigger for constraint orders_coupon_code_fkey: time=0.007 calls=1
+Execution Time: 3.383 ms
+=== W01 run 2 ===
+Insert on orders  (cost=0.00..0.01 rows=0 width=0) (actual time=0.522..0.523 rows=0.00 loops=1)
+  Buffers: shared hit=317 read=1 dirtied=1
+  ->  Result  (cost=0.00..0.01 rows=1 width=324) (actual time=0.003..0.004 rows=1.00 loops=1)
+Planning Time: 0.048 ms
+Trigger for constraint orders_customer_id_fkey: time=0.447 calls=1
+Trigger for constraint orders_restaurant_id_fkey: time=0.201 calls=1
+Trigger for constraint orders_partner_id_fkey: time=0.011 calls=1
+Trigger for constraint orders_coupon_code_fkey: time=0.007 calls=1
+Execution Time: 1.206 ms
+=== W01 run 3 ===
+Insert on orders  (cost=0.00..0.01 rows=0 width=0) (actual time=0.382..0.382 rows=0.00 loops=1)
+  Buffers: shared hit=317 read=1 dirtied=1
+  ->  Result  (cost=0.00..0.01 rows=1 width=324) (actual time=0.002..0.002 rows=1.00 loops=1)
+Planning Time: 0.034 ms
+Trigger for constraint orders_customer_id_fkey: time=0.411 calls=1
+Trigger for constraint orders_restaurant_id_fkey: time=0.194 calls=1
+Trigger for constraint orders_partner_id_fkey: time=0.011 calls=1
+Trigger for constraint orders_coupon_code_fkey: time=0.007 calls=1
+Execution Time: 1.019 ms

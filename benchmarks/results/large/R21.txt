@@ -1,0 +1,132 @@
+=== R21 run 1 ===
+Finalize GroupAggregate  (cost=24829.07..24832.27 rows=10 width=52) (actual time=174.181..176.047 rows=10.00 loops=1)
+  Group Key: c.city_id
+  Buffers: shared hit=5758 read=2978, temp read=2070 written=2553
+  ->  Gather Merge  (cost=24829.07..24831.86 rows=24 width=20) (actual time=174.168..176.030 rows=30.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=5758 read=2978, temp read=2070 written=2553
+        ->  Sort  (cost=23829.04..23829.07 rows=10 width=20) (actual time=170.283..170.285 rows=10.00 loops=3)
+              Sort Key: c.city_id
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared hit=5758 read=2978, temp read=2070 written=2553
+              Worker 0:  Sort Method: quicksort  Memory: 25kB
+              Worker 1:  Sort Method: quicksort  Memory: 25kB
+              ->  Partial HashAggregate  (cost=23828.78..23828.88 rows=10 width=20) (actual time=170.264..170.266 rows=10.00 loops=3)
+                    Group Key: c.city_id
+                    Batches: 1  Memory Usage: 32kB
+                    Buffers: shared hit=5744 read=2978, temp read=2070 written=2553
+                    Worker 0:  Batches: 1  Memory Usage: 32kB
+                    Worker 1:  Batches: 1  Memory Usage: 32kB
+                    ->  Hash Join  (cost=11561.46..23220.67 rows=60811 width=12) (actual time=112.513..166.654 rows=48104.67 loops=3)
+                          Hash Cond: (c.customer_id = may.customer_id)
+                          Buffers: shared hit=5744 read=2978, temp read=2070 written=2553
+                          ->  Parallel Seq Scan on customers c  (cost=0.00..8771.33 rows=208333 width=8) (actual time=0.281..13.671 rows=166666.67 loops=3)
+                                Buffers: shared hit=4365 read=2323
+                          ->  Hash  (cost=9024.14..9024.14 rows=145946 width=12) (actual time=111.942..111.943 rows=144314.00 loops=3)
+                                Buckets: 262144  Batches: 2  Memory Usage: 5153kB
+                                Buffers: shared hit=1315 read=655, temp read=369 written=1695
+                                ->  Subquery Scan on may  (cost=6105.22..9024.14 rows=145946 width=12) (actual time=56.959..89.483 rows=144314.00 loops=3)
+                                      Buffers: shared hit=1315 read=655, temp read=369 written=852
+                                      ->  HashAggregate  (cost=6105.22..7564.68 rows=145946 width=12) (actual time=56.956..83.281 rows=144314.00 loops=3)
+                                            Group Key: orders.customer_id
+                                            Batches: 5  Memory Usage: 8505kB  Disk Usage: 1584kB
+                                            Buffers: shared hit=1315 read=655, temp read=369 written=852
+                                            Worker 0:  Batches: 5  Memory Usage: 8505kB  Disk Usage: 1584kB
+                                            Worker 1:  Batches: 5  Memory Usage: 8505kB  Disk Usage: 1584kB
+                                            ->  Index Only Scan using idx_orders_may_2026 on orders  (cost=0.42..5240.86 rows=172871 width=4) (actual time=0.162..17.536 rows=170329.00 loops=3)
+                                                  Heap Fetches: 0
+                                                  Index Searches: 3
+                                                  Buffers: shared hit=1315 read=655
+Planning:
+  Buffers: shared hit=455 read=34
+Planning Time: 1.356 ms
+Execution Time: 176.597 ms
+=== R21 run 2 ===
+Finalize GroupAggregate  (cost=24829.07..24832.27 rows=10 width=52) (actual time=121.922..123.602 rows=10.00 loops=1)
+  Group Key: c.city_id
+  Buffers: shared hit=6695 read=2041, temp read=2070 written=2553
+  ->  Gather Merge  (cost=24829.07..24831.86 rows=24 width=20) (actual time=121.909..123.587 rows=30.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=6695 read=2041, temp read=2070 written=2553
+        ->  Sort  (cost=23829.04..23829.07 rows=10 width=20) (actual time=118.968..118.969 rows=10.00 loops=3)
+              Sort Key: c.city_id
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared hit=6695 read=2041, temp read=2070 written=2553
+              Worker 0:  Sort Method: quicksort  Memory: 25kB
+              Worker 1:  Sort Method: quicksort  Memory: 25kB
+              ->  Partial HashAggregate  (cost=23828.78..23828.88 rows=10 width=20) (actual time=118.943..118.944 rows=10.00 loops=3)
+                    Group Key: c.city_id
+                    Batches: 1  Memory Usage: 32kB
+                    Buffers: shared hit=6681 read=2041, temp read=2070 written=2553
+                    Worker 0:  Batches: 1  Memory Usage: 32kB
+                    Worker 1:  Batches: 1  Memory Usage: 32kB
+                    ->  Hash Join  (cost=11561.46..23220.67 rows=60811 width=12) (actual time=70.725..115.567 rows=48104.67 loops=3)
+                          Hash Cond: (c.customer_id = may.customer_id)
+                          Buffers: shared hit=6681 read=2041, temp read=2070 written=2553
+                          ->  Parallel Seq Scan on customers c  (cost=0.00..8771.33 rows=208333 width=8) (actual time=0.061..10.684 rows=166666.67 loops=3)
+                                Buffers: shared hit=4647 read=2041
+                          ->  Hash  (cost=9024.14..9024.14 rows=145946 width=12) (actual time=70.482..70.482 rows=144314.00 loops=3)
+                                Buckets: 262144  Batches: 2  Memory Usage: 5153kB
+                                Buffers: shared hit=1970, temp read=369 written=1695
+                                ->  Subquery Scan on may  (cost=6105.22..9024.14 rows=145946 width=12) (actual time=29.858..56.290 rows=144314.00 loops=3)
+                                      Buffers: shared hit=1970, temp read=369 written=852
+                                      ->  HashAggregate  (cost=6105.22..7564.68 rows=145946 width=12) (actual time=29.857..50.699 rows=144314.00 loops=3)
+                                            Group Key: orders.customer_id
+                                            Batches: 5  Memory Usage: 8505kB  Disk Usage: 1584kB
+                                            Buffers: shared hit=1970, temp read=369 written=852
+                                            Worker 0:  Batches: 5  Memory Usage: 8505kB  Disk Usage: 1584kB
+                                            Worker 1:  Batches: 5  Memory Usage: 8505kB  Disk Usage: 1584kB
+                                            ->  Index Only Scan using idx_orders_may_2026 on orders  (cost=0.42..5240.86 rows=172871 width=4) (actual time=0.052..6.450 rows=170329.00 loops=3)
+                                                  Heap Fetches: 0
+                                                  Index Searches: 3
+                                                  Buffers: shared hit=1970
+Planning:
+  Buffers: shared hit=489
+Planning Time: 0.847 ms
+Execution Time: 124.133 ms
+=== R21 run 3 ===
+Finalize GroupAggregate  (cost=24829.07..24832.27 rows=10 width=52) (actual time=115.454..116.386 rows=10.00 loops=1)
+  Group Key: c.city_id
+  Buffers: shared hit=6977 read=1759, temp read=2069 written=2552
+  ->  Gather Merge  (cost=24829.07..24831.86 rows=24 width=20) (actual time=115.442..116.370 rows=30.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=6977 read=1759, temp read=2069 written=2552
+        ->  Sort  (cost=23829.04..23829.07 rows=10 width=20) (actual time=112.673..112.674 rows=10.00 loops=3)
+              Sort Key: c.city_id
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared hit=6977 read=1759, temp read=2069 written=2552
+              Worker 0:  Sort Method: quicksort  Memory: 25kB
+              Worker 1:  Sort Method: quicksort  Memory: 25kB
+              ->  Partial HashAggregate  (cost=23828.78..23828.88 rows=10 width=20) (actual time=112.654..112.656 rows=10.00 loops=3)
+                    Group Key: c.city_id
+                    Batches: 1  Memory Usage: 32kB
+                    Buffers: shared hit=6963 read=1759, temp read=2069 written=2552
+                    Worker 0:  Batches: 1  Memory Usage: 32kB
+                    Worker 1:  Batches: 1  Memory Usage: 32kB
+                    ->  Hash Join  (cost=11561.46..23220.67 rows=60811 width=12) (actual time=67.998..109.347 rows=48104.67 loops=3)
+                          Hash Cond: (c.customer_id = may.customer_id)
+                          Buffers: shared hit=6963 read=1759, temp read=2069 written=2552
+                          ->  Parallel Seq Scan on customers c  (cost=0.00..8771.33 rows=208333 width=8) (actual time=0.097..10.214 rows=166666.67 loops=3)
+                                Buffers: shared hit=4929 read=1759
+                          ->  Hash  (cost=9024.14..9024.14 rows=145946 width=12) (actual time=67.603..67.603 rows=144314.00 loops=3)
+                                Buckets: 262144  Batches: 2  Memory Usage: 5153kB
+                                Buffers: shared hit=1970, temp read=369 written=1695
+                                ->  Subquery Scan on may  (cost=6105.22..9024.14 rows=145946 width=12) (actual time=30.418..54.727 rows=144314.00 loops=3)
+                                      Buffers: shared hit=1970, temp read=369 written=852
+                                      ->  HashAggregate  (cost=6105.22..7564.68 rows=145946 width=12) (actual time=30.417..49.313 rows=144314.00 loops=3)
+                                            Group Key: orders.customer_id
+                                            Batches: 5  Memory Usage: 8505kB  Disk Usage: 1584kB
+                                            Buffers: shared hit=1970, temp read=369 written=852
+                                            Worker 0:  Batches: 5  Memory Usage: 8505kB  Disk Usage: 1584kB
+                                            Worker 1:  Batches: 5  Memory Usage: 8505kB  Disk Usage: 1584kB
+                                            ->  Index Only Scan using idx_orders_may_2026 on orders  (cost=0.42..5240.86 rows=172871 width=4) (actual time=0.059..6.607 rows=170329.00 loops=3)
+                                                  Heap Fetches: 0
+                                                  Index Searches: 3
+                                                  Buffers: shared hit=1970
+Planning:
+  Buffers: shared hit=489
+Planning Time: 0.823 ms
+Execution Time: 116.930 ms

@@ -1,0 +1,99 @@
+=== R20 run 1 ===
+Limit  (cost=84521.49..84521.54 rows=20 width=56) (actual time=297.536..299.271 rows=20.00 loops=1)
+  Buffers: shared hit=415249 read=18044
+  ->  Sort  (cost=84521.49..84722.03 rows=80217 width=56) (actual time=297.536..299.269 rows=20.00 loops=1)
+        Sort Key: (sum(o.total_amount)) DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=415249 read=18044
+        ->  Finalize GroupAggregate  (cost=1000.88..82386.94 rows=80217 width=56) (actual time=5.201..291.399 rows=79547.00 loops=1)
+              Group Key: c.customer_id
+              Buffers: shared hit=415246 read=18044
+              ->  Gather Merge  (cost=1000.88..79459.02 rows=192521 width=56) (actual time=5.191..269.511 rows=79547.00 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=415246 read=18044
+                    ->  Partial GroupAggregate  (cost=0.85..56237.30 rows=80217 width=56) (actual time=0.290..224.437 rows=26515.67 loops=3)
+                          Group Key: c.customer_id
+                          Buffers: shared hit=415246 read=18044
+                          ->  Nested Loop  (cost=0.85..53929.13 rows=174060 width=21) (actual time=0.280..211.120 rows=139374.00 loops=3)
+                                Buffers: shared hit=415246 read=18044
+                                ->  Parallel Index Scan using customers_pkey on customers c  (cost=0.42..17291.73 rows=33424 width=16) (actual time=0.076..41.802 rows=26666.67 loops=3)
+                                      Filter: (city_id = 2)
+                                      Rows Removed by Filter: 140000
+                                      Index Searches: 1
+                                      Buffers: shared hit=1358 read=8000
+                                ->  Index Only Scan using idx_orders_customer_delivered_spend on orders o  (cost=0.43..1.04 rows=6 width=9) (actual time=0.005..0.006 rows=5.23 loops=80000)
+                                      Index Cond: (customer_id = c.customer_id)
+                                      Heap Fetches: 46
+                                      Index Searches: 80000
+                                      Buffers: shared hit=413888 read=10044
+Planning:
+  Buffers: shared hit=502 read=23
+Planning Time: 1.125 ms
+Execution Time: 299.316 ms
+=== R20 run 2 ===
+Limit  (cost=84521.49..84521.54 rows=20 width=56) (actual time=121.847..123.488 rows=20.00 loops=1)
+  Buffers: shared hit=425964 read=7278
+  ->  Sort  (cost=84521.49..84722.03 rows=80217 width=56) (actual time=121.846..123.487 rows=20.00 loops=1)
+        Sort Key: (sum(o.total_amount)) DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=425964 read=7278
+        ->  Finalize GroupAggregate  (cost=1000.88..82386.94 rows=80217 width=56) (actual time=6.762..115.138 rows=79547.00 loops=1)
+              Group Key: c.customer_id
+              Buffers: shared hit=425961 read=7278
+              ->  Gather Merge  (cost=1000.88..79459.02 rows=192521 width=56) (actual time=6.736..91.099 rows=79547.00 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=425961 read=7278
+                    ->  Partial GroupAggregate  (cost=0.85..56237.30 rows=80217 width=56) (actual time=0.062..86.479 rows=26515.67 loops=3)
+                          Group Key: c.customer_id
+                          Buffers: shared hit=425961 read=7278
+                          ->  Nested Loop  (cost=0.85..53929.13 rows=174060 width=21) (actual time=0.046..73.244 rows=139374.00 loops=3)
+                                Buffers: shared hit=425961 read=7278
+                                ->  Parallel Index Scan using customers_pkey on customers c  (cost=0.42..17291.73 rows=33424 width=16) (actual time=0.024..28.888 rows=26666.67 loops=3)
+                                      Filter: (city_id = 2)
+                                      Rows Removed by Filter: 140000
+                                      Index Searches: 1
+                                      Buffers: shared hit=2057 read=7278
+                                ->  Index Only Scan using idx_orders_customer_delivered_spend on orders o  (cost=0.43..1.04 rows=6 width=9) (actual time=0.001..0.001 rows=5.23 loops=80000)
+                                      Index Cond: (customer_id = c.customer_id)
+                                      Heap Fetches: 46
+                                      Index Searches: 80000
+                                      Buffers: shared hit=423904
+Planning:
+  Buffers: shared hit=493 read=32
+Planning Time: 1.601 ms
+Execution Time: 123.534 ms
+=== R20 run 3 ===
+Limit  (cost=84521.49..84521.54 rows=20 width=56) (actual time=138.289..141.525 rows=20.00 loops=1)
+  Buffers: shared hit=425977 read=7308
+  ->  Sort  (cost=84521.49..84722.03 rows=80217 width=56) (actual time=138.288..141.523 rows=20.00 loops=1)
+        Sort Key: (sum(o.total_amount)) DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=425977 read=7308
+        ->  Finalize GroupAggregate  (cost=1000.88..82386.94 rows=80217 width=56) (actual time=8.887..132.804 rows=79547.00 loops=1)
+              Group Key: c.customer_id
+              Buffers: shared hit=425974 read=7308
+              ->  Gather Merge  (cost=1000.88..79459.02 rows=192521 width=56) (actual time=8.829..108.738 rows=79547.00 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=425974 read=7308
+                    ->  Partial GroupAggregate  (cost=0.85..56237.30 rows=80217 width=56) (actual time=0.186..98.389 rows=26515.67 loops=3)
+                          Group Key: c.customer_id
+                          Buffers: shared hit=425974 read=7308
+                          ->  Nested Loop  (cost=0.85..53929.13 rows=174060 width=21) (actual time=0.153..84.746 rows=139374.00 loops=3)
+                                Buffers: shared hit=425974 read=7308
+                                ->  Parallel Index Scan using customers_pkey on customers c  (cost=0.42..17291.73 rows=33424 width=16) (actual time=0.092..39.839 rows=26666.67 loops=3)
+                                      Filter: (city_id = 2)
+                                      Rows Removed by Filter: 140000
+                                      Index Searches: 1
+                                      Buffers: shared hit=2032 read=7308
+                                ->  Index Only Scan using idx_orders_customer_delivered_spend on orders o  (cost=0.43..1.04 rows=6 width=9) (actual time=0.001..0.001 rows=5.23 loops=80000)
+                                      Index Cond: (customer_id = c.customer_id)
+                                      Heap Fetches: 46
+                                      Index Searches: 80000
+                                      Buffers: shared hit=423942
+Planning:
+  Buffers: shared hit=495 read=30
+Planning Time: 2.022 ms
+Execution Time: 141.629 ms

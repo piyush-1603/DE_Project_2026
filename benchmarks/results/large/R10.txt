@@ -1,0 +1,69 @@
+=== R10 run 1 ===
+Limit  (cost=9293.46..9305.11 rows=100 width=48) (actual time=8.269..9.291 rows=100.00 loops=1)
+  Buffers: shared hit=2875 read=638
+  ->  Gather Merge  (cost=9293.46..15868.57 rows=56455 width=48) (actual time=8.269..9.288 rows=100.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=2875 read=638
+        ->  Sort  (cost=8293.43..8352.24 rows=23523 width=48) (actual time=6.726..6.727 rows=77.00 loops=3)
+              Sort Key: ((delivered_at - placed_at)) DESC
+              Sort Method: top-N heapsort  Memory: 36kB
+              Buffers: shared hit=2875 read=638
+              Worker 0:  Sort Method: top-N heapsort  Memory: 36kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 37kB
+              ->  Parallel Index Scan using idx_orders_placed_desc on orders  (cost=0.43..7394.40 rows=23523 width=48) (actual time=0.092..5.793 rows=15703.67 loops=3)
+                    Index Cond: ((placed_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone) AND (placed_at < '2026-07-01 00:00:00+05:30'::timestamp with time zone))
+                    Filter: ((delivered_at - placed_at) > '01:00:00'::interval)
+                    Rows Removed by Filter: 39241
+                    Index Searches: 1
+                    Buffers: shared hit=2857 read=638
+Planning:
+  Buffers: shared hit=404
+Planning Time: 0.679 ms
+Execution Time: 9.314 ms
+=== R10 run 2 ===
+Limit  (cost=9293.46..9305.11 rows=100 width=48) (actual time=7.966..8.793 rows=100.00 loops=1)
+  Buffers: shared hit=3510
+  ->  Gather Merge  (cost=9293.46..15868.57 rows=56455 width=48) (actual time=7.965..8.779 rows=100.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=3510
+        ->  Sort  (cost=8293.43..8352.24 rows=23523 width=48) (actual time=6.357..6.358 rows=79.00 loops=3)
+              Sort Key: ((delivered_at - placed_at)) DESC
+              Sort Method: top-N heapsort  Memory: 36kB
+              Buffers: shared hit=3510
+              Worker 0:  Sort Method: top-N heapsort  Memory: 36kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 37kB
+              ->  Parallel Index Scan using idx_orders_placed_desc on orders  (cost=0.43..7394.40 rows=23523 width=48) (actual time=0.073..5.428 rows=15703.67 loops=3)
+                    Index Cond: ((placed_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone) AND (placed_at < '2026-07-01 00:00:00+05:30'::timestamp with time zone))
+                    Filter: ((delivered_at - placed_at) > '01:00:00'::interval)
+                    Rows Removed by Filter: 39241
+                    Index Searches: 1
+                    Buffers: shared hit=3492
+Planning:
+  Buffers: shared hit=404
+Planning Time: 0.624 ms
+Execution Time: 8.813 ms
+=== R10 run 3 ===
+Limit  (cost=9293.46..9305.11 rows=100 width=48) (actual time=7.638..8.559 rows=100.00 loops=1)
+  Buffers: shared hit=3513
+  ->  Gather Merge  (cost=9293.46..15868.57 rows=56455 width=48) (actual time=7.637..8.534 rows=100.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=3513
+        ->  Sort  (cost=8293.43..8352.24 rows=23523 width=48) (actual time=6.236..6.238 rows=79.67 loops=3)
+              Sort Key: ((delivered_at - placed_at)) DESC
+              Sort Method: top-N heapsort  Memory: 36kB
+              Buffers: shared hit=3513
+              Worker 0:  Sort Method: top-N heapsort  Memory: 37kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 36kB
+              ->  Parallel Index Scan using idx_orders_placed_desc on orders  (cost=0.43..7394.40 rows=23523 width=48) (actual time=0.076..5.300 rows=15703.67 loops=3)
+                    Index Cond: ((placed_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone) AND (placed_at < '2026-07-01 00:00:00+05:30'::timestamp with time zone))
+                    Filter: ((delivered_at - placed_at) > '01:00:00'::interval)
+                    Rows Removed by Filter: 39241
+                    Index Searches: 1
+                    Buffers: shared hit=3495
+Planning:
+  Buffers: shared hit=404
+Planning Time: 0.610 ms
+Execution Time: 8.580 ms

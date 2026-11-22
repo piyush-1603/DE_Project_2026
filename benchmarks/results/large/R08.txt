@@ -1,0 +1,171 @@
+=== R08 run 1 ===
+Incremental Sort  (cost=33132.88..35702.68 rows=36749 width=24) (actual time=74.773..78.281 rows=12726.00 loops=1)
+  Sort Key: o.restaurant_id, (rank() OVER w1)
+  Presorted Key: o.restaurant_id
+  Full-sort Groups: 382  Sort Method: quicksort  Average Memory: 26kB  Peak Memory: 26kB
+  Buffers: shared hit=43625 read=7161 written=318
+  ->  WindowAgg  (cost=33122.29..33857.27 rows=36749 width=24) (actual time=74.752..77.499 rows=12726.00 loops=1)
+        Window: w1 AS (PARTITION BY o.restaurant_id ORDER BY (sum(oi.quantity)) ROWS UNBOUNDED PRECEDING)
+        Run Condition: (rank() OVER w1 <= 3)
+        Storage: Memory  Maximum Storage: 17kB
+        Buffers: shared hit=43619 read=7161 written=318
+        ->  Sort  (cost=33122.29..33214.16 rows=36749 width=16) (actual time=74.744..75.170 rows=22989.00 loops=1)
+              Sort Key: o.restaurant_id, (sum(oi.quantity)) DESC
+              Sort Method: quicksort  Memory: 1487kB
+              Buffers: shared hit=43619 read=7161 written=318
+              ->  HashAggregate  (cost=29968.23..30335.72 rows=36749 width=16) (actual time=70.570..72.279 rows=22989.00 loops=1)
+                    Group Key: o.restaurant_id, oi.item_id
+                    Batches: 1  Memory Usage: 2073kB
+                    Buffers: shared hit=43619 read=7161 written=318
+                    ->  Gather  (cost=2710.55..29692.62 rows=36749 width=12) (actual time=6.318..65.408 rows=27546.00 loops=1)
+                          Workers Planned: 2
+                          Workers Launched: 2
+                          Buffers: shared hit=43619 read=7161 written=318
+                          ->  Nested Loop  (cost=1710.55..25017.72 rows=15312 width=12) (actual time=5.033..64.575 rows=9182.00 loops=3)
+                                Buffers: shared hit=43619 read=7161 written=318
+                                ->  Hash Join  (cost=1710.12..8736.39 rows=6125 width=12) (actual time=4.827..17.527 rows=3672.67 loops=3)
+                                      Hash Cond: (o.restaurant_id = r.restaurant_id)
+                                      Buffers: shared hit=3539 read=3052 written=134
+                                      ->  Parallel Index Scan using idx_orders_placed_desc on orders o  (cost=0.43..6735.76 rows=61251 width=12) (actual time=0.374..9.636 rows=46921.67 loops=3)
+                                            Index Cond: (placed_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone)
+                                            Filter: ((status)::text = 'DELIVERED'::text)
+                                            Rows Removed by Filter: 8023
+                                            Index Searches: 1
+                                            Buffers: shared hit=472 read=3052 written=134
+                                      ->  Hash  (cost=1647.19..1647.19 rows=5000 width=4) (actual time=4.427..4.428 rows=4000.00 loops=3)
+                                            Buckets: 8192  Batches: 1  Memory Usage: 205kB
+                                            Buffers: shared hit=3067
+                                            ->  Hash Join  (cost=2.38..1647.19 rows=5000 width=4) (actual time=0.096..4.185 rows=4000.00 loops=3)
+                                                  Hash Cond: (r.locality_id = l.locality_id)
+                                                  Buffers: shared hit=3067
+                                                  ->  Seq Scan on restaurants r  (cost=0.00..1508.00 rows=50000 width=8) (actual time=0.044..2.174 rows=50000.00 loops=3)
+                                                        Buffers: shared hit=3064
+                                                  ->  Hash  (cost=2.25..2.25 rows=10 width=4) (actual time=0.044..0.044 rows=10.00 loops=3)
+                                                        Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                                        Buffers: shared hit=3
+                                                        ->  Seq Scan on localities l  (cost=0.00..2.25 rows=10 width=4) (actual time=0.039..0.041 rows=10.00 loops=3)
+                                                              Filter: (city_id = 6)
+                                                              Rows Removed by Filter: 90
+                                                              Buffers: shared hit=3
+                                ->  Index Scan using order_items_pkey on order_items oi  (cost=0.43..2.61 rows=5 width=16) (actual time=0.012..0.013 rows=2.50 loops=11018)
+                                      Index Cond: (order_id = o.order_id)
+                                      Index Searches: 11018
+                                      Buffers: shared hit=40080 read=4109 written=184
+Planning:
+  Buffers: shared hit=640 read=1
+Planning Time: 1.197 ms
+Execution Time: 78.701 ms
+=== R08 run 2 ===
+Incremental Sort  (cost=33132.88..35702.68 rows=36749 width=24) (actual time=24.153..27.968 rows=12726.00 loops=1)
+  Sort Key: o.restaurant_id, (rank() OVER w1)
+  Presorted Key: o.restaurant_id
+  Full-sort Groups: 382  Sort Method: quicksort  Average Memory: 26kB  Peak Memory: 26kB
+  Buffers: shared hit=50742 read=35
+  ->  WindowAgg  (cost=33122.29..33857.27 rows=36749 width=24) (actual time=24.135..27.108 rows=12726.00 loops=1)
+        Window: w1 AS (PARTITION BY o.restaurant_id ORDER BY (sum(oi.quantity)) ROWS UNBOUNDED PRECEDING)
+        Run Condition: (rank() OVER w1 <= 3)
+        Storage: Memory  Maximum Storage: 17kB
+        Buffers: shared hit=50736 read=35
+        ->  Sort  (cost=33122.29..33214.16 rows=36749 width=16) (actual time=24.130..24.568 rows=22989.00 loops=1)
+              Sort Key: o.restaurant_id, (sum(oi.quantity)) DESC
+              Sort Method: quicksort  Memory: 1487kB
+              Buffers: shared hit=50736 read=35
+              ->  HashAggregate  (cost=29968.23..30335.72 rows=36749 width=16) (actual time=20.362..21.717 rows=22989.00 loops=1)
+                    Group Key: o.restaurant_id, oi.item_id
+                    Batches: 1  Memory Usage: 2073kB
+                    Buffers: shared hit=50736 read=35
+                    ->  Gather  (cost=2710.55..29692.62 rows=36749 width=12) (actual time=4.875..16.927 rows=27546.00 loops=1)
+                          Workers Planned: 2
+                          Workers Launched: 2
+                          Buffers: shared hit=50736 read=35
+                          ->  Nested Loop  (cost=1710.55..25017.72 rows=15312 width=12) (actual time=4.120..17.028 rows=9182.00 loops=3)
+                                Buffers: shared hit=50736 read=35
+                                ->  Hash Join  (cost=1710.12..8736.39 rows=6125 width=12) (actual time=4.112..11.916 rows=3672.67 loops=3)
+                                      Hash Cond: (o.restaurant_id = r.restaurant_id)
+                                      Buffers: shared hit=6548 read=34
+                                      ->  Parallel Index Scan using idx_orders_placed_desc on orders o  (cost=0.43..6735.76 rows=61251 width=12) (actual time=0.123..5.743 rows=46921.67 loops=3)
+                                            Index Cond: (placed_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone)
+                                            Filter: ((status)::text = 'DELIVERED'::text)
+                                            Rows Removed by Filter: 8023
+                                            Index Searches: 1
+                                            Buffers: shared hit=3481 read=34
+                                      ->  Hash  (cost=1647.19..1647.19 rows=5000 width=4) (actual time=3.974..3.975 rows=4000.00 loops=3)
+                                            Buckets: 8192  Batches: 1  Memory Usage: 205kB
+                                            Buffers: shared hit=3067
+                                            ->  Hash Join  (cost=2.38..1647.19 rows=5000 width=4) (actual time=0.047..3.740 rows=4000.00 loops=3)
+                                                  Hash Cond: (r.locality_id = l.locality_id)
+                                                  Buffers: shared hit=3067
+                                                  ->  Seq Scan on restaurants r  (cost=0.00..1508.00 rows=50000 width=8) (actual time=0.024..1.895 rows=50000.00 loops=3)
+                                                        Buffers: shared hit=3064
+                                                  ->  Hash  (cost=2.25..2.25 rows=10 width=4) (actual time=0.018..0.018 rows=10.00 loops=3)
+                                                        Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                                        Buffers: shared hit=3
+                                                        ->  Seq Scan on localities l  (cost=0.00..2.25 rows=10 width=4) (actual time=0.014..0.015 rows=10.00 loops=3)
+                                                              Filter: (city_id = 6)
+                                                              Rows Removed by Filter: 90
+                                                              Buffers: shared hit=3
+                                ->  Index Scan using order_items_pkey on order_items oi  (cost=0.43..2.61 rows=5 width=16) (actual time=0.001..0.001 rows=2.50 loops=11018)
+                                      Index Cond: (order_id = o.order_id)
+                                      Index Searches: 11018
+                                      Buffers: shared hit=44188 read=1
+Planning:
+  Buffers: shared hit=640 read=1
+Planning Time: 1.184 ms
+Execution Time: 28.302 ms
+=== R08 run 3 ===
+Incremental Sort  (cost=33132.88..35702.68 rows=36749 width=24) (actual time=24.865..28.545 rows=12726.00 loops=1)
+  Sort Key: o.restaurant_id, (rank() OVER w1)
+  Presorted Key: o.restaurant_id
+  Full-sort Groups: 382  Sort Method: quicksort  Average Memory: 26kB  Peak Memory: 26kB
+  Buffers: shared hit=50775
+  ->  WindowAgg  (cost=33122.29..33857.27 rows=36749 width=24) (actual time=24.848..27.696 rows=12726.00 loops=1)
+        Window: w1 AS (PARTITION BY o.restaurant_id ORDER BY (sum(oi.quantity)) ROWS UNBOUNDED PRECEDING)
+        Run Condition: (rank() OVER w1 <= 3)
+        Storage: Memory  Maximum Storage: 17kB
+        Buffers: shared hit=50769
+        ->  Sort  (cost=33122.29..33214.16 rows=36749 width=16) (actual time=24.843..25.300 rows=22989.00 loops=1)
+              Sort Key: o.restaurant_id, (sum(oi.quantity)) DESC
+              Sort Method: quicksort  Memory: 1487kB
+              Buffers: shared hit=50769
+              ->  HashAggregate  (cost=29968.23..30335.72 rows=36749 width=16) (actual time=21.156..22.498 rows=22989.00 loops=1)
+                    Group Key: o.restaurant_id, oi.item_id
+                    Batches: 1  Memory Usage: 2073kB
+                    Buffers: shared hit=50769
+                    ->  Gather  (cost=2710.55..29692.62 rows=36749 width=12) (actual time=4.917..17.561 rows=27546.00 loops=1)
+                          Workers Planned: 2
+                          Workers Launched: 2
+                          Buffers: shared hit=50769
+                          ->  Nested Loop  (cost=1710.55..25017.72 rows=15312 width=12) (actual time=3.917..17.287 rows=9182.00 loops=3)
+                                Buffers: shared hit=50769
+                                ->  Hash Join  (cost=1710.12..8736.39 rows=6125 width=12) (actual time=3.910..11.926 rows=3672.67 loops=3)
+                                      Hash Cond: (o.restaurant_id = r.restaurant_id)
+                                      Buffers: shared hit=6580
+                                      ->  Parallel Index Scan using idx_orders_placed_desc on orders o  (cost=0.43..6735.76 rows=61251 width=12) (actual time=0.097..5.853 rows=46921.67 loops=3)
+                                            Index Cond: (placed_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone)
+                                            Filter: ((status)::text = 'DELIVERED'::text)
+                                            Rows Removed by Filter: 8023
+                                            Index Searches: 1
+                                            Buffers: shared hit=3513
+                                      ->  Hash  (cost=1647.19..1647.19 rows=5000 width=4) (actual time=3.799..3.800 rows=4000.00 loops=3)
+                                            Buckets: 8192  Batches: 1  Memory Usage: 205kB
+                                            Buffers: shared hit=3067
+                                            ->  Hash Join  (cost=2.38..1647.19 rows=5000 width=4) (actual time=0.052..3.614 rows=4000.00 loops=3)
+                                                  Hash Cond: (r.locality_id = l.locality_id)
+                                                  Buffers: shared hit=3067
+                                                  ->  Seq Scan on restaurants r  (cost=0.00..1508.00 rows=50000 width=8) (actual time=0.028..1.884 rows=50000.00 loops=3)
+                                                        Buffers: shared hit=3064
+                                                  ->  Hash  (cost=2.25..2.25 rows=10 width=4) (actual time=0.019..0.019 rows=10.00 loops=3)
+                                                        Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                                        Buffers: shared hit=3
+                                                        ->  Seq Scan on localities l  (cost=0.00..2.25 rows=10 width=4) (actual time=0.015..0.016 rows=10.00 loops=3)
+                                                              Filter: (city_id = 6)
+                                                              Rows Removed by Filter: 90
+                                                              Buffers: shared hit=3
+                                ->  Index Scan using order_items_pkey on order_items oi  (cost=0.43..2.61 rows=5 width=16) (actual time=0.001..0.001 rows=2.50 loops=11018)
+                                      Index Cond: (order_id = o.order_id)
+                                      Index Searches: 11018
+                                      Buffers: shared hit=44189
+Planning:
+  Buffers: shared hit=641
+Planning Time: 1.220 ms
+Execution Time: 28.873 ms

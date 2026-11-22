@@ -1,0 +1,54 @@
+=== R16 run 1 ===
+Sort  (cost=71.20..71.21 rows=4 width=12) (actual time=1.184..1.184 rows=3.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=3 read=10
+  ->  HashAggregate  (cost=71.12..71.16 rows=4 width=12) (actual time=1.174..1.175 rows=3.00 loops=1)
+        Group Key: method
+        Batches: 1  Memory Usage: 32kB
+        Buffers: shared read=10
+        ->  Index Only Scan using idx_payments_failed_attempted on payments  (cost=0.42..62.91 rows=1642 width=4) (actual time=0.586..1.034 rows=1689.00 loops=1)
+              Index Cond: (attempted_at >= '2026-06-24 00:00:00+05:30'::timestamp with time zone)
+              Heap Fetches: 0
+              Index Searches: 1
+              Buffers: shared read=10
+Planning:
+  Buffers: shared hit=156 read=34
+Planning Time: 1.026 ms
+Execution Time: 1.210 ms
+=== R16 run 2 ===
+Sort  (cost=71.20..71.21 rows=4 width=12) (actual time=0.178..0.178 rows=3.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=13
+  ->  HashAggregate  (cost=71.12..71.16 rows=4 width=12) (actual time=0.169..0.169 rows=3.00 loops=1)
+        Group Key: method
+        Batches: 1  Memory Usage: 32kB
+        Buffers: shared hit=10
+        ->  Index Only Scan using idx_payments_failed_attempted on payments  (cost=0.42..62.91 rows=1642 width=4) (actual time=0.029..0.082 rows=1689.00 loops=1)
+              Index Cond: (attempted_at >= '2026-06-24 00:00:00+05:30'::timestamp with time zone)
+              Heap Fetches: 0
+              Index Searches: 1
+              Buffers: shared hit=10
+Planning:
+  Buffers: shared hit=190
+Planning Time: 0.312 ms
+Execution Time: 0.201 ms
+=== R16 run 3 ===
+Sort  (cost=71.20..71.21 rows=4 width=12) (actual time=0.174..0.174 rows=3.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=13
+  ->  HashAggregate  (cost=71.12..71.16 rows=4 width=12) (actual time=0.166..0.166 rows=3.00 loops=1)
+        Group Key: method
+        Batches: 1  Memory Usage: 32kB
+        Buffers: shared hit=10
+        ->  Index Only Scan using idx_payments_failed_attempted on payments  (cost=0.42..62.91 rows=1642 width=4) (actual time=0.028..0.081 rows=1689.00 loops=1)
+              Index Cond: (attempted_at >= '2026-06-24 00:00:00+05:30'::timestamp with time zone)
+              Heap Fetches: 0
+              Index Searches: 1
+              Buffers: shared hit=10
+Planning:
+  Buffers: shared hit=190
+Planning Time: 0.288 ms
+Execution Time: 0.195 ms

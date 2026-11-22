@@ -1,0 +1,93 @@
+=== R17 run 1 ===
+Sort  (cost=90555.54..90673.70 rows=47265 width=12) (actual time=164.570..165.149 rows=16816.00 loops=1)
+  Sort Key: (count(*)) DESC, o.customer_id
+  Sort Method: quicksort  Memory: 1294kB
+  Buffers: shared hit=15411 read=33165, temp read=56 written=124
+  ->  HashAggregate  (cost=85113.34..86885.77 rows=47265 width=12) (actual time=152.161..162.131 rows=16816.00 loops=1)
+        Group Key: o.customer_id
+        Filter: (count(*) >= 2)
+        Batches: 5  Memory Usage: 8505kB  Disk Usage: 688kB
+        Rows Removed by Filter: 106871
+        Buffers: shared hit=15405 read=33165, temp read=56 written=124
+        ->  Gather  (cost=4615.71..84404.37 rows=141794 width=4) (actual time=8.192..123.368 rows=142198.00 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=15405 read=33165
+              ->  Parallel Hash Join  (cost=3615.71..69224.97 rows=59081 width=4) (actual time=6.001..136.639 rows=47399.33 loops=3)
+                    Hash Cond: (o.order_id = p.order_id)
+                    Buffers: shared hit=15405 read=33165
+                    ->  Parallel Seq Scan on orders o  (cost=0.00..60675.70 rows=1249970 width=12) (actual time=0.060..43.034 rows=1000000.00 loops=3)
+                          Buffers: shared hit=15402 read=32774
+                    ->  Parallel Hash  (cost=2877.20..2877.20 rows=59081 width=8) (actual time=5.867..5.867 rows=47399.33 loops=3)
+                          Buckets: 262144  Batches: 1  Memory Usage: 7648kB
+                          Buffers: shared hit=3 read=391
+                          ->  Parallel Index Only Scan using idx_payments_failed_order on payments p  (cost=0.42..2877.20 rows=59081 width=8) (actual time=0.145..2.845 rows=47399.33 loops=3)
+                                Heap Fetches: 0
+                                Index Searches: 1
+                                Buffers: shared hit=3 read=391
+Planning:
+  Buffers: shared hit=452 read=25
+Planning Time: 1.062 ms
+Execution Time: 165.910 ms
+=== R17 run 2 ===
+Sort  (cost=90555.54..90673.70 rows=47265 width=12) (actual time=174.884..176.632 rows=16816.00 loops=1)
+  Sort Key: (count(*)) DESC, o.customer_id
+  Sort Method: quicksort  Memory: 1294kB
+  Buffers: shared hit=15851 read=32725, temp read=59 written=129
+  ->  HashAggregate  (cost=85113.34..86885.77 rows=47265 width=12) (actual time=146.755..169.172 rows=16816.00 loops=1)
+        Group Key: o.customer_id
+        Filter: (count(*) >= 2)
+        Batches: 5  Memory Usage: 8505kB  Disk Usage: 696kB
+        Rows Removed by Filter: 106871
+        Buffers: shared hit=15845 read=32725, temp read=59 written=129
+        ->  Gather  (cost=4615.71..84404.37 rows=141794 width=4) (actual time=8.074..118.411 rows=142198.00 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=15845 read=32725
+              ->  Parallel Hash Join  (cost=3615.71..69224.97 rows=59081 width=4) (actual time=6.380..131.966 rows=47399.33 loops=3)
+                    Hash Cond: (o.order_id = p.order_id)
+                    Buffers: shared hit=15845 read=32725
+                    ->  Parallel Seq Scan on orders o  (cost=0.00..60675.70 rows=1249970 width=12) (actual time=0.190..45.993 rows=1000000.00 loops=3)
+                          Buffers: shared hit=15451 read=32725
+                    ->  Parallel Hash  (cost=2877.20..2877.20 rows=59081 width=8) (actual time=6.085..6.086 rows=47399.33 loops=3)
+                          Buckets: 262144  Batches: 1  Memory Usage: 7648kB
+                          Buffers: shared hit=394
+                          ->  Parallel Index Only Scan using idx_payments_failed_order on payments p  (cost=0.42..2877.20 rows=59081 width=8) (actual time=0.031..2.120 rows=47399.33 loops=3)
+                                Heap Fetches: 0
+                                Index Searches: 1
+                                Buffers: shared hit=394
+Planning:
+  Buffers: shared hit=477
+Planning Time: 0.800 ms
+Execution Time: 178.292 ms
+=== R17 run 3 ===
+Sort  (cost=90555.54..90673.70 rows=47265 width=12) (actual time=266.012..266.490 rows=16816.00 loops=1)
+  Sort Key: (count(*)) DESC, o.customer_id
+  Sort Method: quicksort  Memory: 1294kB
+  Buffers: shared hit=15859 read=32717, temp read=56 written=126
+  ->  HashAggregate  (cost=85113.34..86885.77 rows=47265 width=12) (actual time=254.410..263.450 rows=16816.00 loops=1)
+        Group Key: o.customer_id
+        Filter: (count(*) >= 2)
+        Batches: 5  Memory Usage: 8505kB  Disk Usage: 688kB
+        Rows Removed by Filter: 106871
+        Buffers: shared hit=15853 read=32717, temp read=56 written=126
+        ->  Gather  (cost=4615.71..84404.37 rows=141794 width=4) (actual time=16.070..217.893 rows=142198.00 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=15853 read=32717
+              ->  Parallel Hash Join  (cost=3615.71..69224.97 rows=59081 width=4) (actual time=12.406..233.607 rows=47399.33 loops=3)
+                    Hash Cond: (o.order_id = p.order_id)
+                    Buffers: shared hit=15853 read=32717
+                    ->  Parallel Seq Scan on orders o  (cost=0.00..60675.70 rows=1249970 width=12) (actual time=0.345..73.253 rows=1000000.00 loops=3)
+                          Buffers: shared hit=15459 read=32717
+                    ->  Parallel Hash  (cost=2877.20..2877.20 rows=59081 width=8) (actual time=11.908..11.908 rows=47399.33 loops=3)
+                          Buckets: 262144  Batches: 1  Memory Usage: 7680kB
+                          Buffers: shared hit=394
+                          ->  Parallel Index Only Scan using idx_payments_failed_order on payments p  (cost=0.42..2877.20 rows=59081 width=8) (actual time=0.088..3.527 rows=47399.33 loops=3)
+                                Heap Fetches: 0
+                                Index Searches: 1
+                                Buffers: shared hit=394
+Planning:
+  Buffers: shared hit=477
+Planning Time: 0.899 ms
+Execution Time: 267.178 ms

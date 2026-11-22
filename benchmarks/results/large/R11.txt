@@ -1,0 +1,36 @@
+=== R11 run 1 ===
+Aggregate  (cost=8.46..8.47 rows=1 width=40) (actual time=0.353..0.353 rows=1.00 loops=1)
+  Buffers: shared hit=1 read=3
+  ->  Index Scan using idx_orders_partner_placed on orders  (cost=0.43..8.45 rows=1 width=4) (actual time=0.345..0.345 rows=1.00 loops=1)
+        Index Cond: ((partner_id = 150) AND (placed_at >= '2026-06-22 00:00:00+05:30'::timestamp with time zone) AND (placed_at < '2026-06-29 00:00:00+05:30'::timestamp with time zone))
+        Filter: ((status)::text = 'DELIVERED'::text)
+        Index Searches: 1
+        Buffers: shared hit=1 read=3
+Planning:
+  Buffers: shared hit=399
+Planning Time: 0.683 ms
+Execution Time: 0.371 ms
+=== R11 run 2 ===
+Aggregate  (cost=8.46..8.47 rows=1 width=40) (actual time=0.013..0.013 rows=1.00 loops=1)
+  Buffers: shared hit=4
+  ->  Index Scan using idx_orders_partner_placed on orders  (cost=0.43..8.45 rows=1 width=4) (actual time=0.007..0.007 rows=1.00 loops=1)
+        Index Cond: ((partner_id = 150) AND (placed_at >= '2026-06-22 00:00:00+05:30'::timestamp with time zone) AND (placed_at < '2026-06-29 00:00:00+05:30'::timestamp with time zone))
+        Filter: ((status)::text = 'DELIVERED'::text)
+        Index Searches: 1
+        Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=399
+Planning Time: 0.645 ms
+Execution Time: 0.030 ms
+=== R11 run 3 ===
+Aggregate  (cost=8.46..8.47 rows=1 width=40) (actual time=0.014..0.014 rows=1.00 loops=1)
+  Buffers: shared hit=4
+  ->  Index Scan using idx_orders_partner_placed on orders  (cost=0.43..8.45 rows=1 width=4) (actual time=0.007..0.007 rows=1.00 loops=1)
+        Index Cond: ((partner_id = 150) AND (placed_at >= '2026-06-22 00:00:00+05:30'::timestamp with time zone) AND (placed_at < '2026-06-29 00:00:00+05:30'::timestamp with time zone))
+        Filter: ((status)::text = 'DELIVERED'::text)
+        Index Searches: 1
+        Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=399
+Planning Time: 0.652 ms
+Execution Time: 0.032 ms

@@ -1,0 +1,27 @@
+=== R03 run 1 ===
+Index Scan using idx_menu_items_rest_menu on menu_items  (cost=0.42..40.26 rows=19 width=29) (actual time=0.429..0.430 rows=19.00 loops=1)
+  Index Cond: (restaurant_id = 217)
+  Index Searches: 1
+  Buffers: shared hit=1 read=3
+Planning:
+  Buffers: shared hit=182
+Planning Time: 0.258 ms
+Execution Time: 0.446 ms
+=== R03 run 2 ===
+Index Scan using idx_menu_items_rest_menu on menu_items  (cost=0.42..40.26 rows=19 width=29) (actual time=0.008..0.010 rows=19.00 loops=1)
+  Index Cond: (restaurant_id = 217)
+  Index Searches: 1
+  Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=182
+Planning Time: 0.251 ms
+Execution Time: 0.027 ms
+=== R03 run 3 ===
+Index Scan using idx_menu_items_rest_menu on menu_items  (cost=0.42..40.26 rows=19 width=29) (actual time=0.008..0.009 rows=19.00 loops=1)
+  Index Cond: (restaurant_id = 217)
+  Index Searches: 1
+  Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=182
+Planning Time: 0.265 ms
+Execution Time: 0.025 ms

@@ -1,0 +1,75 @@
+=== R14 run 1 ===
+Gather  (cost=1046.26..9631.81 rows=1291 width=20) (actual time=2.223..23.876 rows=6885.00 loops=1)
+  Workers Planned: 1
+  Workers Launched: 1
+  Buffers: shared hit=73547 read=7149
+  ->  Nested Loop Semi Join  (cost=46.26..8502.71 rows=759 width=20) (actual time=1.159..20.891 rows=3442.50 loops=2)
+        Buffers: shared hit=73547 read=7149
+        ->  Parallel Bitmap Heap Scan on customers c  (cost=45.84..6013.30 rows=2242 width=20) (actual time=0.983..7.138 rows=12360.00 loops=2)
+              Recheck Cond: ((gold_expires_on < '2026-07-01'::date) AND is_gold_member)
+              Heap Blocks: exact=3264
+              Buffers: shared hit=20 read=6513
+              Worker 0:  Heap Blocks: exact=3227
+              ->  Bitmap Index Scan on idx_customers_gold_expiry  (cost=0.00..44.88 rows=3812 width=0) (actual time=1.346..1.346 rows=24720.00 loops=1)
+                    Index Cond: (gold_expires_on < '2026-07-01'::date)
+                    Index Searches: 1
+                    Buffers: shared read=22
+        ->  Index Only Scan using idx_orders_customer_placed_june on orders o  (cost=0.42..1.11 rows=1 width=4) (actual time=0.001..0.001 rows=0.28 loops=24720)
+              Index Cond: (customer_id = c.customer_id)
+              Heap Fetches: 0
+              Index Searches: 24720
+              Buffers: shared hit=73527 read=636
+Planning:
+  Buffers: shared hit=623 read=17
+Planning Time: 2.562 ms
+Execution Time: 24.046 ms
+=== R14 run 2 ===
+Gather  (cost=1046.26..9631.81 rows=1291 width=20) (actual time=1.416..16.167 rows=6885.00 loops=1)
+  Workers Planned: 1
+  Workers Launched: 1
+  Buffers: shared hit=79285 read=1411
+  ->  Nested Loop Semi Join  (cost=46.26..8502.71 rows=759 width=20) (actual time=0.703..13.588 rows=3442.50 loops=2)
+        Buffers: shared hit=79285 read=1411
+        ->  Parallel Bitmap Heap Scan on customers c  (cost=45.84..6013.30 rows=2242 width=20) (actual time=0.676..5.445 rows=12360.00 loops=2)
+              Recheck Cond: ((gold_expires_on < '2026-07-01'::date) AND is_gold_member)
+              Heap Blocks: exact=3367
+              Buffers: shared hit=5122 read=1411
+              Worker 0:  Heap Blocks: exact=3124
+              ->  Bitmap Index Scan on idx_customers_gold_expiry  (cost=0.00..44.88 rows=3812 width=0) (actual time=0.789..0.789 rows=24720.00 loops=1)
+                    Index Cond: (gold_expires_on < '2026-07-01'::date)
+                    Index Searches: 1
+                    Buffers: shared read=22
+        ->  Index Only Scan using idx_orders_customer_placed_june on orders o  (cost=0.42..1.11 rows=1 width=4) (actual time=0.001..0.001 rows=0.28 loops=24720)
+              Index Cond: (customer_id = c.customer_id)
+              Heap Fetches: 0
+              Index Searches: 24720
+              Buffers: shared hit=74163
+Planning:
+  Buffers: shared hit=627 read=13
+Planning Time: 1.058 ms
+Execution Time: 16.315 ms
+=== R14 run 3 ===
+Gather  (cost=1046.26..9631.81 rows=1291 width=20) (actual time=1.269..15.329 rows=6885.00 loops=1)
+  Workers Planned: 1
+  Workers Launched: 1
+  Buffers: shared hit=80696
+  ->  Nested Loop Semi Join  (cost=46.26..8502.71 rows=759 width=20) (actual time=0.640..12.671 rows=3442.50 loops=2)
+        Buffers: shared hit=80696
+        ->  Parallel Bitmap Heap Scan on customers c  (cost=45.84..6013.30 rows=2242 width=20) (actual time=0.618..4.867 rows=12360.00 loops=2)
+              Recheck Cond: ((gold_expires_on < '2026-07-01'::date) AND is_gold_member)
+              Heap Blocks: exact=3409
+              Buffers: shared hit=6533
+              Worker 0:  Heap Blocks: exact=3082
+              ->  Bitmap Index Scan on idx_customers_gold_expiry  (cost=0.00..44.88 rows=3812 width=0) (actual time=0.756..0.756 rows=24720.00 loops=1)
+                    Index Cond: (gold_expires_on < '2026-07-01'::date)
+                    Index Searches: 1
+                    Buffers: shared hit=22
+        ->  Index Only Scan using idx_orders_customer_placed_june on orders o  (cost=0.42..1.11 rows=1 width=4) (actual time=0.001..0.001 rows=0.28 loops=24720)
+              Index Cond: (customer_id = c.customer_id)
+              Heap Fetches: 0
+              Index Searches: 24720
+              Buffers: shared hit=74163
+Planning:
+  Buffers: shared hit=640
+Planning Time: 0.932 ms
+Execution Time: 15.471 ms

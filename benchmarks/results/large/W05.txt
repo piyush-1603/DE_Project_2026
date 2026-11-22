@@ -1,0 +1,45 @@
+=== W05 run 1 ===
+Update on customers  (cost=45.84..6032.92 rows=0 width=0) (actual time=1738.719..1738.720 rows=0.00 loops=1)
+  Buffers: shared hit=466107 read=17317 dirtied=17621 written=5769
+  ->  Bitmap Heap Scan on customers  (cost=45.84..6032.92 rows=3812 width=7) (actual time=1.839..20.809 rows=24720.00 loops=1)
+        Recheck Cond: ((gold_expires_on < '2026-07-01'::date) AND is_gold_member)
+        Heap Blocks: exact=6491
+        Buffers: shared hit=25 read=6488 written=2121
+        ->  Bitmap Index Scan on idx_customers_gold_expiry  (cost=0.00..44.88 rows=3812 width=0) (actual time=1.254..1.254 rows=24720.00 loops=1)
+              Index Cond: (gold_expires_on < '2026-07-01'::date)
+              Index Searches: 1
+              Buffers: shared read=22
+Planning:
+  Buffers: shared hit=132 read=1
+Planning Time: 0.301 ms
+Execution Time: 1738.778 ms
+=== W05 run 2 ===
+Update on customers  (cost=47.03..6276.04 rows=0 width=0) (actual time=271.221..271.222 rows=0.00 loops=1)
+  Buffers: shared hit=544098 read=6896 dirtied=7214 written=6530
+  ->  Bitmap Heap Scan on customers  (cost=47.03..6276.04 rows=3966 width=7) (actual time=1.377..34.494 rows=24720.00 loops=1)
+        Recheck Cond: ((gold_expires_on < '2026-07-01'::date) AND is_gold_member)
+        Heap Blocks: exact=6491
+        Buffers: shared hit=169 read=6344 dirtied=6326 written=5431
+        ->  Bitmap Index Scan on idx_customers_gold_expiry  (cost=0.00..46.04 rows=3966 width=0) (actual time=0.977..0.978 rows=24720.00 loops=1)
+              Index Cond: (gold_expires_on < '2026-07-01'::date)
+              Index Searches: 1
+              Buffers: shared read=22 written=10
+Planning:
+  Buffers: shared hit=126 read=7 written=3
+Planning Time: 0.503 ms
+Execution Time: 271.364 ms
+=== W05 run 3 ===
+Update on customers  (cost=48.46..6568.23 rows=0 width=0) (actual time=354.024..354.024 rows=0.00 loops=1)
+  Buffers: shared hit=540425 read=6530 dirtied=6835 written=6901
+  ->  Bitmap Heap Scan on customers  (cost=48.46..6568.23 rows=4151 width=7) (actual time=1.134..37.108 rows=24720.00 loops=1)
+        Recheck Cond: ((gold_expires_on < '2026-07-01'::date) AND is_gold_member)
+        Heap Blocks: exact=6491
+        Buffers: shared hit=273 read=6240 dirtied=6145 written=5975
+        ->  Bitmap Index Scan on idx_customers_gold_expiry  (cost=0.00..47.42 rows=4151 width=0) (actual time=0.764..0.764 rows=24720.00 loops=1)
+              Index Cond: (gold_expires_on < '2026-07-01'::date)
+              Index Searches: 1
+              Buffers: shared read=22 written=22
+Planning:
+  Buffers: shared hit=112 read=21 written=21
+Planning Time: 1.032 ms
+Execution Time: 354.081 ms

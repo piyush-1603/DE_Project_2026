@@ -1,0 +1,27 @@
+=== R05 run 1 ===
+Index Scan using idx_orders_preparing_accepted on orders  (cost=0.28..47.98 rows=726 width=20) (actual time=0.189..0.328 rows=709.00 loops=1)
+  Index Cond: (accepted_at < ('2026-06-30 23:59:00+05:30'::timestamp with time zone - '00:40:00'::interval))
+  Index Searches: 1
+  Buffers: shared hit=22 read=44
+Planning:
+  Buffers: shared hit=357 read=1
+Planning Time: 0.591 ms
+Execution Time: 0.348 ms
+=== R05 run 2 ===
+Index Scan using idx_orders_preparing_accepted on orders  (cost=0.28..47.98 rows=726 width=20) (actual time=0.009..0.115 rows=709.00 loops=1)
+  Index Cond: (accepted_at < ('2026-06-30 23:59:00+05:30'::timestamp with time zone - '00:40:00'::interval))
+  Index Searches: 1
+  Buffers: shared hit=66
+Planning:
+  Buffers: shared hit=358
+Planning Time: 0.551 ms
+Execution Time: 0.134 ms
+=== R05 run 3 ===
+Index Scan using idx_orders_preparing_accepted on orders  (cost=0.28..47.98 rows=726 width=20) (actual time=0.010..0.125 rows=709.00 loops=1)
+  Index Cond: (accepted_at < ('2026-06-30 23:59:00+05:30'::timestamp with time zone - '00:40:00'::interval))
+  Index Searches: 1
+  Buffers: shared hit=66
+Planning:
+  Buffers: shared hit=358
+Planning Time: 0.622 ms
+Execution Time: 0.145 ms

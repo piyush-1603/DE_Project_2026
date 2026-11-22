@@ -1,0 +1,31 @@
+query_id,type,avg_ms,median_ms,min_ms,max_ms,scan_nodes
+R01,READ,1.199,0.911,0.843,1.843,Seq Scan on localities | Bitmap Heap Scan on restaurants | Bitmap Index Scan on idx_restaurants_locality_rating_open
+R02,READ,117.544,80.944,66.770,204.917,Seq Scan on restaurants | Seq Scan on localities | Index Scan using idx_menu_items_rest_category on menu_items
+R03,READ,0.166,0.027,0.025,0.446,Index Scan using idx_menu_items_rest_menu on menu_items
+R04,READ,0.331,0.041,0.040,0.913,Index Scan using idx_orders_customer_placed on orders | Index Scan using restaurants_pkey on restaurants
+R05,READ,0.209,0.145,0.134,0.348,Index Scan using idx_orders_preparing_accepted on orders
+R06,READ,0.058,0.017,0.015,0.142,Index Scan using idx_orders_restaurant_placed on orders
+R07,READ,0.531,0.127,0.121,1.344,Index Scan using idx_orders_restaurant_placed on orders | Index Scan using order_items_pkey on order_items | Index Scan using menu_items_pkey on menu_items
+R08,READ,45.292,28.873,28.302,78.701,Index Scan using idx_orders_placed_desc on orders | Seq Scan on restaurants | Seq Scan on localities | Index Scan using order_items_pkey on order_items
+R09,READ,455.012,449.329,441.715,473.992,Index Only Scan using idx_orders_delivered_2026 on orders | Seq Scan on restaurants | Seq Scan on localities
+R10,READ,8.902,8.813,8.580,9.314,Index Scan using idx_orders_placed_desc on orders
+R11,READ,0.144,0.032,0.030,0.371,Index Scan using idx_orders_partner_placed on orders
+R12,READ,0.082,0.024,0.022,0.201,Index Scan using idx_orders_unassigned_dispatch on orders
+R13,READ,5.053,5.162,4.696,5.301,Index Scan using idx_orders_placed_desc on orders | Bitmap Heap Scan on delivery_partners | Bitmap Index Scan on idx_delivery_partners_city_status
+R14,READ,18.611,16.315,15.471,24.046,Bitmap Heap Scan on customers | Bitmap Index Scan on idx_customers_gold_expiry | Index Only Scan using idx_orders_customer_placed_june on orders
+R15,READ,1160.367,639.748,608.082,2233.272,Index Scan using coupons_pkey on coupons | Index Scan using idx_orders_coupon_delivered on orders
+R16,READ,0.535,0.201,0.195,1.210,Index Only Scan using idx_payments_failed_attempted on payments
+R17,READ,203.793,178.292,165.910,267.178,Seq Scan on orders | Index Only Scan using idx_payments_failed_order on payments
+R18,READ,40.062,23.090,22.809,74.287,Bitmap Heap Scan on reviews | Bitmap Index Scan on idx_reviews_text_trgm
+R19,READ,422.192,400.752,332.757,533.068,Seq Scan on restaurants | Seq Scan on localities | Index Only Scan using idx_reviews_rest_rating on reviews | Seq Scan on orders
+R20,READ,188.160,141.629,123.534,299.316,Index Scan using customers_pkey on customers | Index Only Scan using idx_orders_customer_delivered_spend on orders
+R21,READ,139.220,124.133,116.930,176.597,Seq Scan on customers | Index Only Scan using idx_orders_may_2026 on orders
+R22,READ,99.270,46.770,45.312,205.728,Seq Scan on restaurants | Seq Scan on localities | Index Only Scan using idx_orders_restaurant_placed on orders
+R23,READ,12.314,11.827,11.444,13.670,Index Scan using idx_orders_placed_desc on orders
+R24,READ,0.513,0.084,0.067,1.387,Index Scan using orders_pkey on orders | Index Scan using restaurants_pkey on restaurants | Index Only Scan using idx_payments_order_success on payments | Index Scan using order_items_pkey on order_items | Index Scan using menu_items_pkey on menu_items
+R25,READ,5.736,5.922,5.228,6.057,Seq Scan on restaurants | Seq Scan on localities
+W01,WRITE,1.869,1.206,1.019,3.383,(no scan)
+W02,WRITE,0.962,0.718,0.428,1.741,Index Scan using idx_orders_unassigned_dispatch on orders | Index Scan using orders_pkey on orders
+W03,WRITE,0.555,0.292,0.218,1.156,Index Scan using idx_menu_items_rest_category on menu_items
+W04,WRITE,578.079,606.171,503.933,624.132,Seq Scan on restaurants | Seq Scan on reviews
+W05,WRITE,788.074,354.081,271.364,1738.778,Bitmap Heap Scan on customers | Bitmap Index Scan on idx_customers_gold_expiry

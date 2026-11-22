@@ -1,0 +1,30 @@
+=== R23 run 1 ===
+Limit  (cost=4203.53..4204.58 rows=25 width=40) (actual time=13.652..13.657 rows=25.00 loops=1)
+  Buffers: shared hit=1 read=1877
+  ->  Index Scan using idx_orders_placed_desc on orders  (cost=0.43..126090.36 rows=2999929 width=40) (actual time=0.018..12.011 rows=100025.00 loops=1)
+        Index Searches: 1
+        Buffers: shared hit=1 read=1877
+Planning:
+  Buffers: shared hit=351 read=2
+Planning Time: 0.600 ms
+Execution Time: 13.670 ms
+=== R23 run 2 ===
+Limit  (cost=4203.53..4204.58 rows=25 width=40) (actual time=11.806..11.810 rows=25.00 loops=1)
+  Buffers: shared hit=1878
+  ->  Index Scan using idx_orders_placed_desc on orders  (cost=0.43..126090.36 rows=2999929 width=40) (actual time=0.010..10.006 rows=100025.00 loops=1)
+        Index Searches: 1
+        Buffers: shared hit=1878
+Planning:
+  Buffers: shared hit=353
+Planning Time: 0.684 ms
+Execution Time: 11.827 ms
+=== R23 run 3 ===
+Limit  (cost=4203.53..4204.58 rows=25 width=40) (actual time=11.427..11.430 rows=25.00 loops=1)
+  Buffers: shared hit=1878
+  ->  Index Scan using idx_orders_placed_desc on orders  (cost=0.43..126090.36 rows=2999929 width=40) (actual time=0.009..9.646 rows=100025.00 loops=1)
+        Index Searches: 1
+        Buffers: shared hit=1878
+Planning:
+  Buffers: shared hit=353
+Planning Time: 0.578 ms
+Execution Time: 11.444 ms

@@ -1,0 +1,93 @@
+=== R22 run 1 ===
+GroupAggregate  (cost=11999.97..12788.52 rows=31542 width=72) (actual time=202.187..205.682 rows=168.00 loops=1)
+  Group Key: (EXTRACT(isodow FROM o.placed_at)), (EXTRACT(hour FROM o.placed_at))
+  Buffers: shared hit=17084 read=8128
+  ->  Sort  (cost=11999.97..12078.83 rows=31542 width=64) (actual time=202.157..203.015 rows=49455.00 loops=1)
+        Sort Key: (EXTRACT(isodow FROM o.placed_at)), (EXTRACT(hour FROM o.placed_at))
+        Sort Method: quicksort  Memory: 3066kB
+        Buffers: shared hit=17084 read=8128
+        ->  Nested Loop  (cost=2.81..9643.00 rows=31542 width=64) (actual time=0.062..187.692 rows=49455.00 loops=1)
+              Buffers: shared hit=17081 read=8128
+              ->  Hash Join  (cost=2.38..1647.19 rows=5000 width=4) (actual time=0.048..5.824 rows=8000.00 loops=1)
+                    Hash Cond: (r.locality_id = l.locality_id)
+                    Buffers: shared hit=1 read=1008
+                    ->  Seq Scan on restaurants r  (cost=0.00..1508.00 rows=50000 width=8) (actual time=0.034..2.699 rows=50000.00 loops=1)
+                          Buffers: shared read=1008
+                    ->  Hash  (cost=2.25..2.25 rows=10 width=4) (actual time=0.008..0.009 rows=10.00 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on localities l  (cost=0.00..2.25 rows=10 width=4) (actual time=0.003..0.005 rows=10.00 loops=1)
+                                Filter: (city_id = 1)
+                                Rows Removed by Filter: 90
+                                Buffers: shared hit=1
+              ->  Index Only Scan using idx_orders_restaurant_placed on orders o  (cost=0.43..1.50 rows=7 width=12) (actual time=0.021..0.022 rows=6.18 loops=8000)
+                    Index Cond: ((restaurant_id = r.restaurant_id) AND (placed_at >= ('2026-07-01 00:00:00+05:30'::timestamp with time zone - '56 days'::interval)))
+                    Heap Fetches: 0
+                    Index Searches: 8000
+                    Buffers: shared hit=17080 read=7120
+Planning:
+  Buffers: shared hit=626 read=21
+Planning Time: 1.480 ms
+Execution Time: 205.728 ms
+=== R22 run 2 ===
+GroupAggregate  (cost=11999.97..12788.52 rows=31542 width=72) (actual time=42.239..46.724 rows=168.00 loops=1)
+  Group Key: (EXTRACT(isodow FROM o.placed_at)), (EXTRACT(hour FROM o.placed_at))
+  Buffers: shared hit=25190 read=22
+  ->  Sort  (cost=11999.97..12078.83 rows=31542 width=64) (actual time=42.197..43.524 rows=49455.00 loops=1)
+        Sort Key: (EXTRACT(isodow FROM o.placed_at)), (EXTRACT(hour FROM o.placed_at))
+        Sort Method: quicksort  Memory: 3066kB
+        Buffers: shared hit=25190 read=22
+        ->  Nested Loop  (cost=2.81..9643.00 rows=31542 width=64) (actual time=0.061..26.544 rows=49455.00 loops=1)
+              Buffers: shared hit=25187 read=22
+              ->  Hash Join  (cost=2.38..1647.19 rows=5000 width=4) (actual time=0.049..4.270 rows=8000.00 loops=1)
+                    Hash Cond: (r.locality_id = l.locality_id)
+                    Buffers: shared hit=1002 read=7
+                    ->  Seq Scan on restaurants r  (cost=0.00..1508.00 rows=50000 width=8) (actual time=0.035..1.950 rows=50000.00 loops=1)
+                          Buffers: shared hit=1001 read=7
+                    ->  Hash  (cost=2.25..2.25 rows=10 width=4) (actual time=0.009..0.009 rows=10.00 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on localities l  (cost=0.00..2.25 rows=10 width=4) (actual time=0.003..0.005 rows=10.00 loops=1)
+                                Filter: (city_id = 1)
+                                Rows Removed by Filter: 90
+                                Buffers: shared hit=1
+              ->  Index Only Scan using idx_orders_restaurant_placed on orders o  (cost=0.43..1.50 rows=7 width=12) (actual time=0.002..0.002 rows=6.18 loops=8000)
+                    Index Cond: ((restaurant_id = r.restaurant_id) AND (placed_at >= ('2026-07-01 00:00:00+05:30'::timestamp with time zone - '56 days'::interval)))
+                    Heap Fetches: 0
+                    Index Searches: 8000
+                    Buffers: shared hit=24185 read=15
+Planning:
+  Buffers: shared hit=636 read=11
+Planning Time: 1.047 ms
+Execution Time: 46.770 ms
+=== R22 run 3 ===
+GroupAggregate  (cost=11999.97..12788.52 rows=31542 width=72) (actual time=41.719..45.274 rows=168.00 loops=1)
+  Group Key: (EXTRACT(isodow FROM o.placed_at)), (EXTRACT(hour FROM o.placed_at))
+  Buffers: shared hit=25212
+  ->  Sort  (cost=11999.97..12078.83 rows=31542 width=64) (actual time=41.686..42.571 rows=49455.00 loops=1)
+        Sort Key: (EXTRACT(isodow FROM o.placed_at)), (EXTRACT(hour FROM o.placed_at))
+        Sort Method: quicksort  Memory: 3066kB
+        Buffers: shared hit=25212
+        ->  Nested Loop  (cost=2.81..9643.00 rows=31542 width=64) (actual time=0.022..26.832 rows=49455.00 loops=1)
+              Buffers: shared hit=25209
+              ->  Hash Join  (cost=2.38..1647.19 rows=5000 width=4) (actual time=0.014..4.391 rows=8000.00 loops=1)
+                    Hash Cond: (r.locality_id = l.locality_id)
+                    Buffers: shared hit=1009
+                    ->  Seq Scan on restaurants r  (cost=0.00..1508.00 rows=50000 width=8) (actual time=0.002..1.834 rows=50000.00 loops=1)
+                          Buffers: shared hit=1008
+                    ->  Hash  (cost=2.25..2.25 rows=10 width=4) (actual time=0.007..0.008 rows=10.00 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on localities l  (cost=0.00..2.25 rows=10 width=4) (actual time=0.002..0.004 rows=10.00 loops=1)
+                                Filter: (city_id = 1)
+                                Rows Removed by Filter: 90
+                                Buffers: shared hit=1
+              ->  Index Only Scan using idx_orders_restaurant_placed on orders o  (cost=0.43..1.50 rows=7 width=12) (actual time=0.002..0.002 rows=6.18 loops=8000)
+                    Index Cond: ((restaurant_id = r.restaurant_id) AND (placed_at >= ('2026-07-01 00:00:00+05:30'::timestamp with time zone - '56 days'::interval)))
+                    Heap Fetches: 0
+                    Index Searches: 8000
+                    Buffers: shared hit=24200
+Planning:
+  Buffers: shared hit=647
+Planning Time: 1.098 ms
+Execution Time: 45.312 ms

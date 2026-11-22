@@ -1,0 +1,99 @@
+=== R18 run 1 ===
+Limit  (cost=10200.83..10206.66 rows=50 width=42) (actual time=73.230..74.236 rows=50.00 loops=1)
+  Buffers: shared hit=69 read=7583
+  ->  Gather Merge  (cost=10200.83..16894.51 rows=57473 width=42) (actual time=73.229..74.234 rows=50.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=69 read=7583
+        ->  Sort  (cost=9200.81..9260.68 rows=23947 width=42) (actual time=71.427..71.430 rows=48.33 loops=3)
+              Sort Key: created_at DESC
+              Sort Method: top-N heapsort  Memory: 34kB
+              Buffers: shared hit=69 read=7583
+              Worker 0:  Sort Method: top-N heapsort  Memory: 34kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 35kB
+              ->  Parallel Bitmap Heap Scan on reviews  (cost=471.25..8405.31 rows=23947 width=42) (actual time=2.815..69.071 rows=19511.33 loops=3)
+                    Recheck Cond: ((review_text ~~* '%cold%'::text) OR (review_text ~~* '%late%'::text))
+                    Heap Blocks: exact=2524
+                    Buffers: shared hit=53 read=7583
+                    Worker 0:  Heap Blocks: exact=2505
+                    Worker 1:  Heap Blocks: exact=2529
+                    ->  BitmapOr  (cost=471.25..471.25 rows=58569 width=0) (actual time=3.710..3.710 rows=0.00 loops=1)
+                          Buffers: shared hit=13 read=25
+                          ->  Bitmap Index Scan on idx_reviews_text_trgm  (cost=0.00..219.89 rows=29011 width=0) (actual time=2.154..2.154 rows=29016.00 loops=1)
+                                Index Cond: (review_text ~~* '%cold%'::text)
+                                Index Searches: 1
+                                Buffers: shared hit=6 read=13
+                          ->  Bitmap Index Scan on idx_reviews_text_trgm  (cost=0.00..222.63 rows=29558 width=0) (actual time=1.555..1.555 rows=29518.00 loops=1)
+                                Index Cond: (review_text ~~* '%late%'::text)
+                                Index Searches: 1
+                                Buffers: shared hit=7 read=12
+Planning:
+  Buffers: shared hit=128 read=11
+Planning Time: 1.178 ms
+Execution Time: 74.287 ms
+=== R18 run 2 ===
+Limit  (cost=10200.83..10206.66 rows=50 width=42) (actual time=21.884..23.039 rows=50.00 loops=1)
+  Buffers: shared hit=7652
+  ->  Gather Merge  (cost=10200.83..16894.51 rows=57473 width=42) (actual time=21.883..23.036 rows=50.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=7652
+        ->  Sort  (cost=9200.81..9260.68 rows=23947 width=42) (actual time=20.087..20.088 rows=39.00 loops=3)
+              Sort Key: created_at DESC
+              Sort Method: top-N heapsort  Memory: 34kB
+              Buffers: shared hit=7652
+              Worker 0:  Sort Method: top-N heapsort  Memory: 34kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 35kB
+              ->  Parallel Bitmap Heap Scan on reviews  (cost=471.25..8405.31 rows=23947 width=42) (actual time=1.509..18.071 rows=19511.33 loops=3)
+                    Recheck Cond: ((review_text ~~* '%cold%'::text) OR (review_text ~~* '%late%'::text))
+                    Heap Blocks: exact=2428
+                    Buffers: shared hit=7636
+                    Worker 0:  Heap Blocks: exact=2535
+                    Worker 1:  Heap Blocks: exact=2595
+                    ->  BitmapOr  (cost=471.25..471.25 rows=58569 width=0) (actual time=2.513..2.514 rows=0.00 loops=1)
+                          Buffers: shared hit=38
+                          ->  Bitmap Index Scan on idx_reviews_text_trgm  (cost=0.00..219.89 rows=29011 width=0) (actual time=1.521..1.521 rows=29016.00 loops=1)
+                                Index Cond: (review_text ~~* '%cold%'::text)
+                                Index Searches: 1
+                                Buffers: shared hit=19
+                          ->  Bitmap Index Scan on idx_reviews_text_trgm  (cost=0.00..222.63 rows=29558 width=0) (actual time=0.992..0.992 rows=29518.00 loops=1)
+                                Index Cond: (review_text ~~* '%late%'::text)
+                                Index Searches: 1
+                                Buffers: shared hit=19
+Planning:
+  Buffers: shared hit=139
+Planning Time: 0.599 ms
+Execution Time: 23.090 ms
+=== R18 run 3 ===
+Limit  (cost=10200.83..10206.66 rows=50 width=42) (actual time=21.548..22.753 rows=50.00 loops=1)
+  Buffers: shared hit=7652
+  ->  Gather Merge  (cost=10200.83..16894.51 rows=57473 width=42) (actual time=21.547..22.750 rows=50.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=7652
+        ->  Sort  (cost=9200.81..9260.68 rows=23947 width=42) (actual time=19.290..19.292 rows=42.33 loops=3)
+              Sort Key: created_at DESC
+              Sort Method: top-N heapsort  Memory: 34kB
+              Buffers: shared hit=7652
+              Worker 0:  Sort Method: top-N heapsort  Memory: 35kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 34kB
+              ->  Parallel Bitmap Heap Scan on reviews  (cost=471.25..8405.31 rows=23947 width=42) (actual time=1.363..17.381 rows=19511.33 loops=3)
+                    Recheck Cond: ((review_text ~~* '%cold%'::text) OR (review_text ~~* '%late%'::text))
+                    Heap Blocks: exact=2373
+                    Buffers: shared hit=7636
+                    Worker 0:  Heap Blocks: exact=2638
+                    Worker 1:  Heap Blocks: exact=2547
+                    ->  BitmapOr  (cost=471.25..471.25 rows=58569 width=0) (actual time=2.915..2.915 rows=0.00 loops=1)
+                          Buffers: shared hit=38
+                          ->  Bitmap Index Scan on idx_reviews_text_trgm  (cost=0.00..219.89 rows=29011 width=0) (actual time=1.694..1.694 rows=29016.00 loops=1)
+                                Index Cond: (review_text ~~* '%cold%'::text)
+                                Index Searches: 1
+                                Buffers: shared hit=19
+                          ->  Bitmap Index Scan on idx_reviews_text_trgm  (cost=0.00..222.63 rows=29558 width=0) (actual time=1.220..1.220 rows=29518.00 loops=1)
+                                Index Cond: (review_text ~~* '%late%'::text)
+                                Index Searches: 1
+                                Buffers: shared hit=19
+Planning:
+  Buffers: shared hit=139
+Planning Time: 0.709 ms
+Execution Time: 22.809 ms

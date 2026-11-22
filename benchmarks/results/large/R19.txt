@@ -1,0 +1,198 @@
+=== R19 run 1 ===
+Sort  (cost=107881.24..107893.74 rows=5000 width=370) (actual time=400.158..400.369 rows=8000.00 loops=1)
+  Sort Key: (max(o.placed_at)) DESC NULLS LAST
+  Sort Method: quicksort  Memory: 688kB
+  Buffers: shared hit=29887 read=43462
+  CTE b_rest
+    ->  Hash Join  (cost=2.38..1647.19 rows=5000 width=20) (actual time=0.094..3.923 rows=8000.00 loops=1)
+          Hash Cond: (r.locality_id = l.locality_id)
+          Buffers: shared hit=1 read=1008
+          ->  Seq Scan on restaurants r  (cost=0.00..1508.00 rows=50000 width=24) (actual time=0.076..2.190 rows=50000.00 loops=1)
+                Buffers: shared read=1008
+          ->  Hash  (cost=2.25..2.25 rows=10 width=4) (actual time=0.010..0.011 rows=10.00 loops=1)
+                Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                Buffers: shared hit=1
+                ->  Seq Scan on localities l  (cost=0.00..2.25 rows=10 width=4) (actual time=0.004..0.007 rows=10.00 loops=1)
+                      Filter: (city_id = 1)
+                      Rows Removed by Filter: 90
+                      Buffers: shared hit=1
+  ->  Hash Right Join  (cost=104559.68..105926.86 rows=5000 width=370) (actual time=396.980..399.199 rows=8000.00 loops=1)
+        Hash Cond: (v.restaurant_id = b.restaurant_id)
+        Buffers: shared hit=29884 read=43462
+        ->  HashAggregate  (cost=10195.69..10882.92 rows=45815 width=36) (actual time=88.258..89.457 rows=7693.00 loops=1)
+              Group Key: v.restaurant_id
+              Batches: 1  Memory Usage: 2321kB
+              Buffers: shared hit=22889 read=1272
+              ->  Nested Loop  (cost=112.92..9769.00 rows=85339 width=6) (actual time=1.407..81.208 rows=125400.00 loops=1)
+                    Buffers: shared hit=22889 read=1272
+                    ->  HashAggregate  (cost=112.50..162.50 rows=5000 width=4) (actual time=0.794..1.416 rows=8000.00 loops=1)
+                          Group Key: b_rest.restaurant_id
+                          Batches: 1  Memory Usage: 537kB
+                          ->  CTE Scan on b_rest  (cost=0.00..100.00 rows=5000 width=4) (actual time=0.001..0.207 rows=8000.00 loops=1)
+                                Storage: Memory  Maximum Storage: 440kB
+                    ->  Index Only Scan using idx_reviews_rest_rating on reviews v  (cost=0.42..1.75 rows=17 width=6) (actual time=0.009..0.009 rows=15.68 loops=8000)
+                          Index Cond: (restaurant_id = b_rest.restaurant_id)
+                          Heap Fetches: 0
+                          Index Searches: 8000
+                          Buffers: shared hit=22889 read=1272
+        ->  Hash  (cost=94301.48..94301.48 rows=5000 width=338) (actual time=308.709..308.710 rows=8000.00 loops=1)
+              Buckets: 8192  Batches: 1  Memory Usage: 622kB
+              Buffers: shared hit=6995 read=42190
+              ->  Hash Right Join  (cost=93138.84..94301.48 rows=5000 width=338) (actual time=306.809..308.172 rows=8000.00 loops=1)
+                    Hash Cond: (o.restaurant_id = b.restaurant_id)
+                    Buffers: shared hit=6995 read=42190
+                    ->  HashAggregate  (cost=92976.34..93444.82 rows=46848 width=20) (actual time=301.824..302.330 rows=7693.00 loops=1)
+                          Group Key: o.restaurant_id
+                          Batches: 1  Memory Usage: 1561kB
+                          Buffers: shared hit=6994 read=41182
+                          ->  Hash Semi Join  (cost=162.50..89774.57 rows=320177 width=23) (actual time=0.573..254.525 rows=480452.00 loops=1)
+                                Hash Cond: (o.restaurant_id = b_rest_1.restaurant_id)
+                                Buffers: shared hit=6994 read=41182
+                                ->  Seq Scan on orders o  (cost=0.00..78175.29 rows=2999929 width=23) (actual time=0.026..90.740 rows=3000000.00 loops=1)
+                                      Buffers: shared hit=6994 read=41182
+                                ->  Hash  (cost=100.00..100.00 rows=5000 width=4) (actual time=0.537..0.537 rows=8000.00 loops=1)
+                                      Buckets: 8192  Batches: 1  Memory Usage: 346kB
+                                      ->  CTE Scan on b_rest b_rest_1  (cost=0.00..100.00 rows=5000 width=4) (actual time=0.001..0.254 rows=8000.00 loops=1)
+                                            Storage: Memory  Maximum Storage: 440kB
+                    ->  Hash  (cost=100.00..100.00 rows=5000 width=322) (actual time=4.977..4.977 rows=8000.00 loops=1)
+                          Buckets: 8192  Batches: 1  Memory Usage: 477kB
+                          Buffers: shared hit=1 read=1008
+                          ->  CTE Scan on b_rest b  (cost=0.00..100.00 rows=5000 width=322) (actual time=0.095..4.666 rows=8000.00 loops=1)
+                                Storage: Memory  Maximum Storage: 440kB
+                                Buffers: shared hit=1 read=1008
+Planning:
+  Buffers: shared hit=598 read=27
+Planning Time: 2.050 ms
+Execution Time: 400.752 ms
+=== R19 run 2 ===
+Sort  (cost=107881.24..107893.74 rows=5000 width=370) (actual time=532.570..532.726 rows=8000.00 loops=1)
+  Sort Key: (max(o.placed_at)) DESC NULLS LAST
+  Sort Method: quicksort  Memory: 688kB
+  Buffers: shared hit=31314 read=42035
+  CTE b_rest
+    ->  Hash Join  (cost=2.38..1647.19 rows=5000 width=20) (actual time=0.013..3.884 rows=8000.00 loops=1)
+          Hash Cond: (r.locality_id = l.locality_id)
+          Buffers: shared hit=1009
+          ->  Seq Scan on restaurants r  (cost=0.00..1508.00 rows=50000 width=24) (actual time=0.002..1.790 rows=50000.00 loops=1)
+                Buffers: shared hit=1008
+          ->  Hash  (cost=2.25..2.25 rows=10 width=4) (actual time=0.006..0.006 rows=10.00 loops=1)
+                Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                Buffers: shared hit=1
+                ->  Seq Scan on localities l  (cost=0.00..2.25 rows=10 width=4) (actual time=0.002..0.004 rows=10.00 loops=1)
+                      Filter: (city_id = 1)
+                      Rows Removed by Filter: 90
+                      Buffers: shared hit=1
+  ->  Hash Right Join  (cost=104559.68..105926.86 rows=5000 width=370) (actual time=529.638..531.692 rows=8000.00 loops=1)
+        Hash Cond: (v.restaurant_id = b.restaurant_id)
+        Buffers: shared hit=31311 read=42035
+        ->  HashAggregate  (cost=10195.69..10882.92 rows=45815 width=36) (actual time=25.631..26.805 rows=7693.00 loops=1)
+              Group Key: v.restaurant_id
+              Batches: 1  Memory Usage: 2321kB
+              Buffers: shared hit=24161
+              ->  Nested Loop  (cost=112.92..9769.00 rows=85339 width=6) (actual time=0.972..18.991 rows=125400.00 loops=1)
+                    Buffers: shared hit=24161
+                    ->  HashAggregate  (cost=112.50..162.50 rows=5000 width=4) (actual time=0.936..1.468 rows=8000.00 loops=1)
+                          Group Key: b_rest.restaurant_id
+                          Batches: 1  Memory Usage: 537kB
+                          ->  CTE Scan on b_rest  (cost=0.00..100.00 rows=5000 width=4) (actual time=0.003..0.260 rows=8000.00 loops=1)
+                                Storage: Memory  Maximum Storage: 440kB
+                    ->  Index Only Scan using idx_reviews_rest_rating on reviews v  (cost=0.42..1.75 rows=17 width=6) (actual time=0.001..0.002 rows=15.68 loops=8000)
+                          Index Cond: (restaurant_id = b_rest.restaurant_id)
+                          Heap Fetches: 0
+                          Index Searches: 8000
+                          Buffers: shared hit=24161
+        ->  Hash  (cost=94301.48..94301.48 rows=5000 width=338) (actual time=503.994..503.995 rows=8000.00 loops=1)
+              Buckets: 8192  Batches: 1  Memory Usage: 622kB
+              Buffers: shared hit=7150 read=42035
+              ->  Hash Right Join  (cost=93138.84..94301.48 rows=5000 width=338) (actual time=501.979..503.439 rows=8000.00 loops=1)
+                    Hash Cond: (o.restaurant_id = b.restaurant_id)
+                    Buffers: shared hit=7150 read=42035
+                    ->  HashAggregate  (cost=92976.34..93444.82 rows=46848 width=20) (actual time=497.070..497.597 rows=7693.00 loops=1)
+                          Group Key: o.restaurant_id
+                          Batches: 1  Memory Usage: 1561kB
+                          Buffers: shared hit=6141 read=42035
+                          ->  Hash Semi Join  (cost=162.50..89774.57 rows=320177 width=23) (actual time=0.589..402.260 rows=480452.00 loops=1)
+                                Hash Cond: (o.restaurant_id = b_rest_1.restaurant_id)
+                                Buffers: shared hit=6141 read=42035
+                                ->  Seq Scan on orders o  (cost=0.00..78175.29 rows=2999929 width=23) (actual time=0.055..157.180 rows=3000000.00 loops=1)
+                                      Buffers: shared hit=6141 read=42035
+                                ->  Hash  (cost=100.00..100.00 rows=5000 width=4) (actual time=0.525..0.525 rows=8000.00 loops=1)
+                                      Buckets: 8192  Batches: 1  Memory Usage: 346kB
+                                      ->  CTE Scan on b_rest b_rest_1  (cost=0.00..100.00 rows=5000 width=4) (actual time=0.001..0.255 rows=8000.00 loops=1)
+                                            Storage: Memory  Maximum Storage: 440kB
+                    ->  Hash  (cost=100.00..100.00 rows=5000 width=322) (actual time=4.894..4.894 rows=8000.00 loops=1)
+                          Buckets: 8192  Batches: 1  Memory Usage: 477kB
+                          Buffers: shared hit=1009
+                          ->  CTE Scan on b_rest b  (cost=0.00..100.00 rows=5000 width=322) (actual time=0.014..4.612 rows=8000.00 loops=1)
+                                Storage: Memory  Maximum Storage: 440kB
+                                Buffers: shared hit=1009
+Planning:
+  Buffers: shared hit=625
+Planning Time: 1.045 ms
+Execution Time: 533.068 ms
+=== R19 run 3 ===
+Sort  (cost=107881.24..107893.74 rows=5000 width=370) (actual time=332.283..332.430 rows=8000.00 loops=1)
+  Sort Key: (max(o.placed_at)) DESC NULLS LAST
+  Sort Method: quicksort  Memory: 688kB
+  Buffers: shared hit=31317 read=42032
+  CTE b_rest
+    ->  Hash Join  (cost=2.38..1647.19 rows=5000 width=20) (actual time=0.014..3.753 rows=8000.00 loops=1)
+          Hash Cond: (r.locality_id = l.locality_id)
+          Buffers: shared hit=1009
+          ->  Seq Scan on restaurants r  (cost=0.00..1508.00 rows=50000 width=24) (actual time=0.002..1.700 rows=50000.00 loops=1)
+                Buffers: shared hit=1008
+          ->  Hash  (cost=2.25..2.25 rows=10 width=4) (actual time=0.006..0.007 rows=10.00 loops=1)
+                Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                Buffers: shared hit=1
+                ->  Seq Scan on localities l  (cost=0.00..2.25 rows=10 width=4) (actual time=0.002..0.004 rows=10.00 loops=1)
+                      Filter: (city_id = 1)
+                      Rows Removed by Filter: 90
+                      Buffers: shared hit=1
+  ->  Hash Right Join  (cost=104559.68..105926.86 rows=5000 width=370) (actual time=329.560..331.472 rows=8000.00 loops=1)
+        Hash Cond: (v.restaurant_id = b.restaurant_id)
+        Buffers: shared hit=31314 read=42032
+        ->  HashAggregate  (cost=10195.69..10882.92 rows=45815 width=36) (actual time=23.014..24.117 rows=7693.00 loops=1)
+              Group Key: v.restaurant_id
+              Batches: 1  Memory Usage: 2321kB
+              Buffers: shared hit=24161
+              ->  Nested Loop  (cost=112.92..9769.00 rows=85339 width=6) (actual time=0.854..16.764 rows=125400.00 loops=1)
+                    Buffers: shared hit=24161
+                    ->  HashAggregate  (cost=112.50..162.50 rows=5000 width=4) (actual time=0.831..1.204 rows=8000.00 loops=1)
+                          Group Key: b_rest.restaurant_id
+                          Batches: 1  Memory Usage: 537kB
+                          ->  CTE Scan on b_rest  (cost=0.00..100.00 rows=5000 width=4) (actual time=0.002..0.245 rows=8000.00 loops=1)
+                                Storage: Memory  Maximum Storage: 440kB
+                    ->  Index Only Scan using idx_reviews_rest_rating on reviews v  (cost=0.42..1.75 rows=17 width=6) (actual time=0.001..0.001 rows=15.68 loops=8000)
+                          Index Cond: (restaurant_id = b_rest.restaurant_id)
+                          Heap Fetches: 0
+                          Index Searches: 8000
+                          Buffers: shared hit=24161
+        ->  Hash  (cost=94301.48..94301.48 rows=5000 width=338) (actual time=306.535..306.536 rows=8000.00 loops=1)
+              Buckets: 8192  Batches: 1  Memory Usage: 622kB
+              Buffers: shared hit=7153 read=42032
+              ->  Hash Right Join  (cost=93138.84..94301.48 rows=5000 width=338) (actual time=304.932..306.088 rows=8000.00 loops=1)
+                    Hash Cond: (o.restaurant_id = b.restaurant_id)
+                    Buffers: shared hit=7153 read=42032
+                    ->  HashAggregate  (cost=92976.34..93444.82 rows=46848 width=20) (actual time=300.164..300.594 rows=7693.00 loops=1)
+                          Group Key: o.restaurant_id
+                          Batches: 1  Memory Usage: 1561kB
+                          Buffers: shared hit=6144 read=42032
+                          ->  Hash Semi Join  (cost=162.50..89774.57 rows=320177 width=23) (actual time=0.717..254.481 rows=480452.00 loops=1)
+                                Hash Cond: (o.restaurant_id = b_rest_1.restaurant_id)
+                                Buffers: shared hit=6144 read=42032
+                                ->  Seq Scan on orders o  (cost=0.00..78175.29 rows=2999929 width=23) (actual time=0.151..92.601 rows=3000000.00 loops=1)
+                                      Buffers: shared hit=6144 read=42032
+                                ->  Hash  (cost=100.00..100.00 rows=5000 width=4) (actual time=0.556..0.556 rows=8000.00 loops=1)
+                                      Buckets: 8192  Batches: 1  Memory Usage: 346kB
+                                      ->  CTE Scan on b_rest b_rest_1  (cost=0.00..100.00 rows=5000 width=4) (actual time=0.001..0.268 rows=8000.00 loops=1)
+                                            Storage: Memory  Maximum Storage: 440kB
+                    ->  Hash  (cost=100.00..100.00 rows=5000 width=322) (actual time=4.753..4.753 rows=8000.00 loops=1)
+                          Buckets: 8192  Batches: 1  Memory Usage: 477kB
+                          Buffers: shared hit=1009
+                          ->  CTE Scan on b_rest b  (cost=0.00..100.00 rows=5000 width=322) (actual time=0.015..4.486 rows=8000.00 loops=1)
+                                Storage: Memory  Maximum Storage: 440kB
+                                Buffers: shared hit=1009
+Planning:
+  Buffers: shared hit=625
+Planning Time: 1.058 ms
+Execution Time: 332.757 ms
